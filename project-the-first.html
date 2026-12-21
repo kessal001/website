@@ -17,7 +17,7 @@
   <link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="main.css?v=20261221">
+  <link rel="stylesheet" href="main.css?v=20261221-2">
   <script src="nav.js?v=20261221" defer></script>
   <title>The First · From AS400 to Power BI — Luca Pedersoli</title>
   <script type="application/ld+json">
@@ -105,21 +105,28 @@
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
   <header class="site-header site-shell">
-    <a class="site-mark" href="./" aria-label="Luca Pedersoli Milano, home"><svg class="logo" viewBox="0 0 44 22" width="37" height="18" aria-hidden="true"><path d="M19.5 10 Q22 6 24.5 10"/><circle cx="11" cy="11" r="8.5"/><circle cx="33" cy="11" r="8.5"/><circle class="logo__p" cx="11" cy="11" r="2.8"/><circle class="logo__p" cx="33" cy="11" r="2.8"/></svg><span class="site-mark__name">Luca Pedersoli</span> <span class="site-mark__place">Milano</span></a>
+    <a class="site-mark" href="./" aria-label="Luca Pedersoli, home"><svg class="logo" viewBox="0 0 44 22" width="37" height="18" aria-hidden="true"><path d="M19.5 10 Q22 6 24.5 10"/><circle cx="11" cy="11" r="8.5"/><circle cx="33" cy="11" r="8.5"/><circle class="logo__p" cx="11" cy="11" r="2.8"/><circle class="logo__p" cx="33" cy="11" r="2.8"/></svg><span class="site-mark__name">Luca Pedersoli</span></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle__label">Menu</span><span class="nav-toggle__icon" aria-hidden="true"><i></i><i></i></span></button><nav aria-label="Primary navigation" id="site-nav"><ul class="site-nav"><li><a href="./">About</a></li><li><a href="projects.html" aria-current="page">Projects</a></li><li><a href="cv.html">Curriculum</a></li><li><a href="teaching.html">Teaching</a></li><li><a href="contact.html">Contact</a></li></ul><div class="nav-extra"><a href="mailto:luca.pedersoli@mail.polimi.it">luca.pedersoli@mail.polimi.it</a><a href="https://www.linkedin.com/in/luca-pedersoli" target="_blank" rel="me noopener noreferrer">LinkedIn ↗</a></div></nav>
   </header>
 
   <main id="content" tabindex="-1" class="site-shell">
-    <article class="project-case">
+    <article class="project-case project-case--report">
       <a class="back-link" href="projects.html">← All projects</a>
-      <header class="project-header project-header--long">
-        <div class="section-index" aria-hidden="true">01</div>
+      <header class="project-header project-header--report">
         <div class="project-header__copy">
-          <p class="eyebrow">The First · Business intelligence</p>
-          <h1>From AS400 to <em>Power&nbsp;BI</em></h1>
+          <p class="eyebrow"><span class="section-index" aria-hidden="true">01</span> The First · Business intelligence</p>
+          <h1><span>From AS400</span> to <em>Power&nbsp;BI</em></h1>
           <p class="project-deck">I led the rollout of a company-wide BI platform at The First. I worked with business leaders to define the KPIs, integrated AS400 and SQL data, and built dashboards for management and operations.</p>
-          <a class="project-link" href="#example">Explore a worked example <span aria-hidden="true">↓</span></a>
+          <a class="project-link" href="#example">How to read the report <span aria-hidden="true">↓</span></a>
         </div>
+        <figure class="project-visual">
+          <a class="figure-link" href="assets/projects/the-first-report.svg" target="_blank" rel="noopener noreferrer">
+            <img src="assets/projects/the-first-report.svg" width="800" height="510" alt="Fictional sales against a €50,000 target per store. A reached €62,000, B €40,000 and C €54,000.">
+          </a>
+          <figcaption><strong>Fictional data.</strong> Sales beat the target by 4% overall. Store B fell €10,000 short.
+            <a href="assets/projects/the-first-report.svg" target="_blank" rel="noopener noreferrer">Open chart <span aria-hidden="true">↗</span></a>
+          </figcaption>
+        </figure>
       </header>
 
       <dl class="project-facts" aria-label="Project details">
@@ -133,31 +140,23 @@
         <div>
           <p class="eyebrow">Worked example · Fictional data</p>
           <h2 id="example-title">Can a good total hide a missed target?</h2>
-          <p>The three stores together beat their sales target by 4%. Store B still fell short by €10,000. That’s the store I’d look at first.</p>
+          <p>The dashed line marks each store’s €50,000 target. Stores A and C beat it by enough to cover the shortfall at Store B. That’s the store I’d look at first.</p>
           <p class="sample-note">I created this example with fictional sales figures to keep company data and dashboards private.</p>
-          <details>
-            <summary>Check the calculation</summary>
-            <table>
-              <caption>Illustrative monthly sales in thousands of euros</caption>
-              <thead><tr><th scope="col">Store</th><th scope="col">Sales</th><th scope="col">Target</th><th scope="col">Gap</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">A</th><td>62</td><td>50</td><td>+12</td></tr>
-                <tr><th scope="row">B</th><td>40</td><td>50</td><td>−10</td></tr>
-                <tr><th scope="row">C</th><td>54</td><td>50</td><td>+4</td></tr>
-              </tbody>
-              <tfoot><tr><th scope="row">Total</th><td>156</td><td>150</td><td>+6</td></tr></tfoot>
-            </table>
-            <p>Divide the €6,000 surplus by the €150,000 target to get 4%. The same calculation for Store B gives a shortfall of 20%.</p>
-          </details>
         </div>
-        <figure class="project-visual">
-          <a class="figure-link" href="assets/projects/the-first-report.svg" target="_blank" rel="noopener noreferrer">
-            <img src="assets/projects/the-first-report.svg" width="800" height="510" alt="Fictional sales against a €50,000 target per store. A reached €62,000, B €40,000 and C €54,000.">
-          </a>
-          <figcaption>The dashed line marks each store’s target. Only Store B falls short.
-            <a class="open-original" href="assets/projects/the-first-report.svg" target="_blank" rel="noopener noreferrer">Open the sample chart <span aria-hidden="true">↗</span></a>
-          </figcaption>
-        </figure>
+        <details open>
+          <summary>Check the calculation</summary>
+          <table>
+            <caption>Illustrative monthly sales in thousands of euros</caption>
+            <thead><tr><th scope="col">Store</th><th scope="col">Sales</th><th scope="col">Target</th><th scope="col">Gap</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">A</th><td>62</td><td>50</td><td>+12</td></tr>
+              <tr><th scope="row">B</th><td>40</td><td>50</td><td>−10</td></tr>
+              <tr><th scope="row">C</th><td>54</td><td>50</td><td>+4</td></tr>
+            </tbody>
+            <tfoot><tr><th scope="row">Total</th><td>156</td><td>150</td><td>+6</td></tr></tfoot>
+          </table>
+          <p>Divide the €6,000 surplus by the €150,000 target to get 4%. The same calculation for Store B gives a shortfall of 20%.</p>
+        </details>
       </section>
 
       <div class="project-narrative">
