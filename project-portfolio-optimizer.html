@@ -9,7 +9,7 @@
   <meta property="og:description" content="From configurable market data to risk analysis, efficient portfolios and out-of-sample validation.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://kessal001.github.io/website/project-portfolio-optimizer.html">
-  <meta property="og:image" content="https://kessal001.github.io/website/assets/projects/portfolio-optimizer-analysis.png">
+  <meta property="og:image" content="https://kessal001.github.io/website/assets/social/project-portfolio-optimizer.png">
   <link rel="canonical" href="https://kessal001.github.io/website/project-portfolio-optimizer.html">
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/images/favicon-64.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
@@ -17,8 +17,9 @@
   <link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="main.css?v=20261221-2">
-  <script src="nav.js?v=20261221" defer></script>
+  <script src="theme.js?v=20261221-3"></script>
+  <link rel="stylesheet" href="main.css?v=20261221-3">
+  <script src="nav.js?v=20261221-3" defer></script>
   <title>Python Portfolio Optimizer &amp; Risk Analysis — Luca Pedersoli</title>
   <script type="application/ld+json">
 {
@@ -39,15 +40,25 @@
   }
 }
 </script>
+  <link rel="stylesheet" href="lab.css?v=20261221-3">
+  <script src="lab.js?v=20261221-3" defer></script>
 <!-- Generated SEO: python scripts/update_seo.py -->
 <meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="alternate" hreflang="en" href="https://kessal001.github.io/website/project-portfolio-optimizer.html">
+<link rel="alternate" hreflang="it" href="https://kessal001.github.io/website/it-project-portfolio-optimizer.html">
+<link rel="alternate" hreflang="x-default" href="https://kessal001.github.io/website/project-portfolio-optimizer.html">
 <meta property="og:site_name" content="Luca Pedersoli">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Python Portfolio Optimizer &amp; Risk Analysis — Luca Pedersoli">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Python Portfolio Optimizer &amp; Risk Analysis — Luca Pedersoli">
 <meta name="twitter:description" content="Portfolio Optimizer case study: a configurable Python application for market data, risk analytics, constrained optimization and walk-forward backtesting.">
-<meta name="twitter:image" content="https://kessal001.github.io/website/assets/projects/portfolio-optimizer-analysis.png">
-<meta property="og:image:alt" content="Python Portfolio Optimizer &amp; Risk Analysis">
-<meta name="twitter:image:alt" content="Python Portfolio Optimizer &amp; Risk Analysis">
+<meta name="twitter:image" content="https://kessal001.github.io/website/assets/social/project-portfolio-optimizer.png">
+<meta name="twitter:image:alt" content="Python Portfolio Optimizer &amp; Risk Analysis — Luca Pedersoli">
 <link rel="sitemap" type="application/xml" href="sitemap.xml">
 <script type="application/ld+json">
 {
@@ -105,8 +116,30 @@
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
   <header class="site-header site-shell">
-    <a class="site-mark" href="./" aria-label="Luca Pedersoli, home"><svg class="logo" viewBox="0 0 44 22" width="37" height="18" aria-hidden="true"><path d="M19.5 10 Q22 6 24.5 10"/><circle cx="11" cy="11" r="8.5"/><circle cx="33" cy="11" r="8.5"/><circle class="logo__p" cx="11" cy="11" r="2.8"/><circle class="logo__p" cx="33" cy="11" r="2.8"/></svg><span class="site-mark__name">Luca Pedersoli</span></a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle__label">Menu</span><span class="nav-toggle__icon" aria-hidden="true"><i></i><i></i></span></button><nav aria-label="Primary navigation" id="site-nav"><ul class="site-nav"><li><a href="./">About</a></li><li><a href="projects.html" aria-current="page">Projects</a></li><li><a href="cv.html">Curriculum</a></li><li><a href="teaching.html">Teaching</a></li><li><a href="contact.html">Contact</a></li></ul><div class="nav-extra"><a href="mailto:luca.pedersoli@mail.polimi.it">luca.pedersoli@mail.polimi.it</a><a href="https://www.linkedin.com/in/luca-pedersoli" target="_blank" rel="me noopener noreferrer">LinkedIn ↗</a></div></nav>
+    <a class="site-mark" href="./" aria-label="Luca Pedersoli, home"><svg class="logo" viewBox="0 0 44 22" width="37" height="18" aria-hidden="true"><path d="M19.5 10 Q22 6 24.5 10"/><circle cx="11" cy="11" r="8.5"/><circle cx="33" cy="11" r="8.5"/><circle class="logo__p" cx="11" cy="11" r="2.8"/><circle class="logo__p" cx="33" cy="11" r="2.8"/></svg><span class="site-mark__name">Luca Pedersoli</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle__label">Menu</span><span class="nav-toggle__icon" aria-hidden="true"><i></i><i></i></span></button>
+    <nav aria-label="Primary navigation" id="site-nav">
+      <ul class="site-nav">
+        <li><a href="./">About</a></li>
+        <li><a href="projects.html" aria-current="page">Projects</a></li>
+        <li><a href="lab.html">Lab</a></li>
+        <li><a href="notes.html">Notes</a></li>
+        <li><a href="cv.html">CV</a></li>
+        <li><a href="teaching.html">Teaching</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-extra"><a href="mailto:luca.pedersoli@mail.polimi.it">luca.pedersoli@mail.polimi.it</a><a href="https://www.linkedin.com/in/luca-pedersoli" target="_blank" rel="me noopener noreferrer">LinkedIn ↗</a></div>
+    </nav>
+    <div class="site-tools">
+      <a class="language-switch" href="it-project-portfolio-optimizer.html" lang="it" hreflang="it" aria-label="IT · Versione italiana" title="Versione italiana" data-paired>IT</a>
+      <button class="theme-switch" type="button" aria-label="Dark theme" aria-pressed="false" title="Toggle theme" hidden>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path class="moon" d="M20.9 13A9 9 0 0 1 11 3.1a7 7 0 0 0 9.9 9.9Z"/>
+          <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></g>
+        </svg>
+      </button>
+    </div>
   </header>
 
   <main id="content" tabindex="-1" class="site-shell">
@@ -118,7 +151,7 @@
           <p class="eyebrow">Portfolio analytics · Risk engineering · 2026</p>
           <h1>Portfolio Optimizer<br>&amp; Risk Analysis</h1>
           <p class="project-deck">A configurable application that moves from raw stock and ETF prices to auditable risk metrics, constrained portfolio weights and walk-forward evidence.</p>
-          <a class="project-link" href="https://github.com/kessal001/portfolio-optimizer-risk-analysis" target="_blank" rel="noopener noreferrer">View repository <span aria-hidden="true">↗</span></a>
+          <a class="project-link" href="https://github.com/kessal001/portfolio-optimizer-risk-analysis" target="_blank" rel="noopener noreferrer">View repository <span aria-hidden="true">↗</span></a><a class="project-link try-link" href="#risk">Try the demo <span aria-hidden="true">↓</span></a>
         </div>
       </header>
 
@@ -142,6 +175,41 @@
           <a class="open-original" href="assets/projects/portfolio-optimizer-analysis.png" target="_blank" rel="noopener noreferrer">View full-size charts <span aria-hidden="true">↗</span></a>
         </figcaption>
       </figure>
+
+      <section id="risk" class="experiment" aria-labelledby="risk-heading" tabindex="-1">
+      <div class="experiment-copy">
+        <p class="eyebrow">Try it · Correlation</p>
+        <h2 id="risk-heading">What changes when two series move together?</h2>
+        <p>Combine two simulated series with standard deviations of 10% and 20%. The curve shows the volatility of their weighted average as the weight of A increases.</p>
+        <a href="lab.html#risk">Open in the Lab <span aria-hidden="true">→</span></a>
+      </div>
+      <p class="demo-fallback">With equal weights and zero correlation, volatility is about 11.18%. It rises to 15% at a correlation of 1.</p>
+      <form class="demo" data-demo="risk" aria-labelledby="risk-heading" hidden>
+        <div class="demo-result" role="status" aria-atomic="true">
+          <div class="demo-badge"><i aria-hidden="true"></i>Fictional data</div>
+          <div class="demo-output">
+            <p class="demo-label">Combined volatility</p>
+            <p class="demo-stat"><strong data-total></strong></p>
+            <div class="demo-plot" aria-hidden="true">
+              <svg viewBox="0 0 480 172" fill="none" stroke="currentColor">
+                <path d="M12 14V158H468M12 110H468M12 62H468" stroke="var(--line)"/>
+                <path data-path="" stroke="var(--accent)" stroke-width="4" stroke-linejoin="round"/>
+                <path data-guide="" stroke-dasharray="4 4"/><circle data-point="" r="7" fill="var(--c3)" stroke="#111" stroke-width="3"/>
+              </svg>
+              <div><span>B 100%</span><span>A 100%</span></div>
+            </div>
+          </div>
+          <p class="demo-readout" data-insight></p>
+        </div>
+        <div class="demo-controls">
+          <label class="dial"><span>Weight of A</span> <b data-value>50%</b>
+            <input name="weight" type="range" min="0" max="100" value="50" step="1" aria-label="Weight of A"></label>
+          <label class="dial"><span>Correlation</span> <b data-rho>0</b>
+            <input name="correlation" type="range" min="-100" max="100" value="0" step="5" aria-label="Correlation"></label>
+          <div class="demo-actions"><button type="reset">Reset</button></div>
+        </div>
+      </form>
+    </section>
 
       <div class="project-narrative">
         <section>

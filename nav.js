@@ -10,14 +10,24 @@
   }
 
   root.classList.add("has-nav-js");
-  const background = document.querySelectorAll("main, .site-footer, .skip-link");
+  const background = document.querySelectorAll("main, .site-footer, .skip-link, .site-tools, .site-mark");
+  const language = header.querySelector(".language-switch");
+  if (language && language.hasAttribute("data-paired")) {
+    const target = language.getAttribute("href");
+    const updateLanguage = () => {
+      language.setAttribute("href", target + location.hash);
+    };
+    updateLanguage();
+    window.addEventListener("hashchange", updateLanguage);
+  }
   const links = () => Array.from(nav.querySelectorAll("a"));
 
   const setOpen = (open, { focusButton = true } = {}) => {
     root.classList.toggle("nav-open", open);
     background.forEach((element) => { element.inert = open; });
     button.setAttribute("aria-expanded", String(open));
-    button.querySelector(".nav-toggle__label").textContent = open ? "Close" : "Menu";
+    button.querySelector(".nav-toggle__label").textContent = open
+      ? (root.lang === "it" ? "Chiudi" : "Close") : "Menu";
     if (open) {
       nav.scrollTop = 0;
       const first = links()[0];

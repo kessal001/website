@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tre esempi di Luca Pedersoli su come riconciliare AS400 e Power BI, definire lo scontrino medio e gestire un doppio caricamento di dati.">
+  <meta name="theme-color" content="#f6f4ef">
+  <meta property="og:title" content="Dietro i numeri · Appunti sui dati — Luca Pedersoli"><meta property="og:description" content="Tre esempi di Luca Pedersoli su come riconciliare AS400 e Power BI, definire lo scontrino medio e gestire un doppio caricamento di dati."><meta property="og:type" content="website"><meta property="og:url" content="https://kessal001.github.io/website/it-notes.html"><meta property="og:image" content="https://kessal001.github.io/website/assets/social/it-notes.png">
+  <link rel="canonical" href="https://kessal001.github.io/website/it-notes.html"><link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/images/favicon-64.png" type="image/png"><link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png"><link rel="manifest" href="site.webmanifest"><link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="theme.js?v=20261221-3"></script>
+  <link rel="stylesheet" href="main.css?v=20261221-3">
+  <script src="nav.js?v=20261221-3" defer></script>
+  <title>Dietro i numeri · Appunti sui dati — Luca Pedersoli</title>
+  <link rel="stylesheet" href="lab.css?v=20261221-3">
+<!-- Generated SEO: python scripts/update_seo.py -->
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="alternate" hreflang="en" href="https://kessal001.github.io/website/notes.html">
+<link rel="alternate" hreflang="it" href="https://kessal001.github.io/website/it-notes.html">
+<link rel="alternate" hreflang="x-default" href="https://kessal001.github.io/website/notes.html">
+<meta property="og:site_name" content="Luca Pedersoli">
+<meta property="og:locale" content="it_IT">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dietro i numeri · Appunti sui dati — Luca Pedersoli">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dietro i numeri · Appunti sui dati — Luca Pedersoli">
+<meta name="twitter:description" content="Tre esempi di Luca Pedersoli su come riconciliare AS400 e Power BI, definire lo scontrino medio e gestire un doppio caricamento di dati.">
+<meta name="twitter:image" content="https://kessal001.github.io/website/assets/social/it-notes.png">
+<meta name="twitter:image:alt" content="Dietro i numeri · Appunti sui dati — Luca Pedersoli">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://kessal001.github.io/website/it-notes.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Luca Pedersoli",
+          "item": "https://kessal001.github.io/website/it.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Dietro i numeri · Appunti sui dati",
+          "item": "https://kessal001.github.io/website/it-notes.html"
+        }
+      ]
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://kessal001.github.io/website/it-notes.html#webpage",
+      "url": "https://kessal001.github.io/website/it-notes.html",
+      "name": "Dietro i numeri · Appunti sui dati — Luca Pedersoli",
+      "description": "Tre esempi di Luca Pedersoli su come riconciliare AS400 e Power BI, definire lo scontrino medio e gestire un doppio caricamento di dati.",
+      "inLanguage": "it",
+      "isPartOf": {
+        "@id": "https://kessal001.github.io/website/#website"
+      },
+      "about": {
+        "@id": "https://kessal001.github.io/website/#person"
+      },
+      "breadcrumb": {
+        "@id": "https://kessal001.github.io/website/it-notes.html#breadcrumb"
+      }
+    }
+  ]
+}
+</script>
+<!-- End generated SEO -->
+</head>
+<body>
+  <a class="skip-link" href="#content">Vai al contenuto</a>
+  <header class="site-header site-shell">
+    <a class="site-mark" href="it.html" aria-label="Luca Pedersoli, pagina iniziale"><svg class="logo" viewBox="0 0 44 22" width="37" height="18" aria-hidden="true"><path d="M19.5 10 Q22 6 24.5 10"/><circle cx="11" cy="11" r="8.5"/><circle cx="33" cy="11" r="8.5"/><circle class="logo__p" cx="11" cy="11" r="2.8"/><circle class="logo__p" cx="33" cy="11" r="2.8"/></svg><span class="site-mark__name">Luca Pedersoli</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle__label">Menu</span><span class="nav-toggle__icon" aria-hidden="true"><i></i><i></i></span></button>
+    <nav aria-label="Navigazione principale" id="site-nav">
+      <ul class="site-nav">
+        <li><a href="it.html">Profilo</a></li>
+        <li><a href="it-projects.html">Progetti</a></li>
+        <li><a href="it-lab.html">Lab</a></li>
+        <li><a href="it-notes.html" aria-current="page">Appunti</a></li>
+        <li><a href="it-cv.html">CV</a></li>
+        <li><a href="it-teaching.html">Didattica</a></li>
+        <li><a href="it-contact.html">Contatti</a></li>
+      </ul>
+      <div class="nav-extra"><a href="mailto:luca.pedersoli@mail.polimi.it">luca.pedersoli@mail.polimi.it</a><a href="https://www.linkedin.com/in/luca-pedersoli" target="_blank" rel="me noopener noreferrer">LinkedIn ↗</a></div>
+    </nav>
+    <div class="site-tools">
+      <a class="language-switch" href="notes.html" lang="en" hreflang="en" aria-label="EN · English version" title="English version" data-paired>EN</a>
+      <button class="theme-switch" type="button" aria-label="Tema scuro" aria-pressed="false" title="Cambia tema" hidden>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path class="moon" d="M20.9 13A9 9 0 0 1 11 3.1a7 7 0 0 0 9.9 9.9Z"/>
+          <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></g>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="content" class="site-shell" tabindex="-1">
+    <header class="journal-intro">
+      <p class="eyebrow">Appunti · Dati e processi</p>
+      <h1>Dietro i <em>numeri</em></h1>
+      <p>Tre controlli pratici per un report di vendita. Le situazioni e i dati di questi esempi sono fittizi.</p>
+      <nav class="lab-jump" aria-label="Appunti"><a href="#reconciliation"><span>01</span> AS400 → Power BI</a><a href="#kpi"><span>02</span> Definizione dei KPI</a><a href="#automation"><span>03</span> Automazione</a></nav>
+    </header>
+    <article class="note" id="reconciliation" aria-labelledby="reconciliation-heading">
+      <header>
+        <p class="eyebrow">01 · AS400 → Power BI</p>
+        <h2 id="reconciliation-heading">Da dove arrivano le vendite in più?</h2>
+      </header>
+      <div class="note-body">
+        <p>Un negozio chiude la giornata con 1.240 euro sull’AS400. Power BI ne mostra 1.320. Prima di toccare la misura, seguirei lo stesso negozio e la stessa data di chiusura lungo il percorso che va dall’estrazione SQL al modello.</p>
+        <p class="worked">AS400 · 12 righe · €1.240<br>SQL prima della join · 12 righe · €1.240<br>SQL dopo la join · 13 righe · €1.320</p>
+        <p>La prima differenza compare quando si abbinano i prodotti alle categorie. Una riga di scontrino da 80 euro trova due versioni dello stesso prodotto. Il report somma correttamente le 13 righe. Quella di troppo è già in SQL.</p>
+        <p><strong>Controlla quale abbinamento era valido al momento della vendita.</strong> Se le categorie hanno date di validità, usa quella attiva alla data dello scontrino. Poi verifica che ogni riga originale abbia una sola corrispondenza. Eliminando i duplicati in base all’importo rischieresti di perdere una seconda vendita reale.</p>
+        <a href="it-project-the-first.html">Vai al progetto di business intelligence <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+    <article class="note" id="kpi" aria-labelledby="kpi-heading">
+      <header>
+        <p class="eyebrow">02 · Definizione dei KPI</p>
+        <h2 id="kpi-heading">Quanto vale lo scontrino medio?</h2>
+      </header>
+      <div class="note-body">
+        <p>Due responsabili aprono lo stesso report. Il primo vuole sapere quanto ha speso un cliente alla cassa. Il secondo cerca l’incasso rimasto dopo i resi. Entrambi chiedono lo scontrino medio.</p>
+        <p class="worked">100 scontrini di vendita · €5.000<br>Resi separati · €300<br>Alla cassa · €5.000 / 100 = €50<br>Al netto dei resi · €4.700 / 100 = €47</p>
+        <p>In entrambi i calcoli il denominatore conta gli scontrini di vendita conclusi ed esclude i documenti di reso. Un reso registrato oggi può riferirsi a un acquisto del mese scorso. Il secondo valore risente quindi anche del momento in cui avviene il rimborso.</p>
+        <p><strong>Scrivi la definizione accanto al numero.</strong> Specifica periodo, trattamento dell’IVA, documenti inclusi e comportamento nei giorni senza scontrini di vendita. In questo esempio mostrerei un trattino quando il denominatore è zero.</p>
+        <a href="it-lab.html#sales">Prova la simulazione di vendita <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+    <article class="note" id="automation" aria-labelledby="automation-heading">
+      <header>
+        <p class="eyebrow">03 · Automazione</p>
+        <h2 id="automation-heading">E se il file arrivasse due volte?</h2>
+      </header>
+      <div class="note-body">
+        <p>L’importazione del mattino copia un file nella tabella di reporting. Il database salva tutte le 240 righe, poi la connessione cade prima che il processo registri l’esito. Al tentativo successivo rischi di importare le stesse vendite una seconda volta.</p>
+        <p class="worked">Primo caricamento · 240 righe<br>Stesso file al secondo tentativo · 0 nuove righe<br>Totale atteso · 240 righe</p>
+        <p>Per identificare una riga di vendita partirei da sorgente, negozio, cassa, data contabile, numero dello scontrino e numero di riga. La chiave va verificata sui dati di origine. Il nome del file può cambiare a ogni invio.</p>
+        <p><strong>Prova separatamente il reinvio e la correzione.</strong> Carica due volte lo stesso file e confronta numero di righe e totali. Poi modifica una quantità mantenendo la stessa chiave. Il processo deve segnalare la differenza o applicare una regola di correzione documentata. Scartare la riga in silenzio nasconderebbe un aggiornamento reale.</p>
+        <a href="it-lab.html#schema">Prova il controllo delle colonne <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+    <p class="journal-next"><a href="it-lab.html">Apri il laboratorio interattivo →</a></p>
+  </main>
+
+  <footer class="site-footer site-shell">
+    <p>© Luca Pedersoli, 2026</p>
+    <p><a href="it-contact.html">Contattami</a></p>
+  </footer>
+</body>
+</html>

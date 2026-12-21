@@ -5,6 +5,7 @@ from urllib.parse import unquote, urlsplit
 from zipfile import BadZipFile, ZipFile
 import json
 import re
+import struct
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -20,6 +21,7 @@ ids_by_file: dict[Path, set[str]] = {}
 case_numbers: dict[str, str] = {}
 pagination: dict[str, list[str]] = {}
 project_index: list[str] = []
+cards: set[Path] = set()
 
 
 def check_document(path: Path) -> None:
@@ -106,6 +108,69 @@ for page in HTML_FILES:
     else: titles.append(title[0])
     descriptions.extend(re.findall(r'<meta name="description" content="([^"]+)"', source))
     if current != "404.html":
+        is_it = current == "it.html" or current.startswith("it-")
+        lang = "it" if is_it else "en"
+        english = "index.html" if current == "it.html" else current.removeprefix("it-")
+        italian = "it.html" if english == "index.html" else "it-" + english
+        url_en = BASE if english == "index.html" else BASE + english
+        alternate = english if is_it else italian
+        if f'<html lang="{lang}">' not in source:
+            errors.append(f"{current}: incorrect document language")
+        peer = "./" if alternate == "index.html" else alternate
+        if f'class="language-switch" href="{peer}"' not in source or not (ROOT / alternate).is_file():
+            errors.append(f"{current}: missing language switch to {peer}")
+        for code, href in (("en", url_en), ("it", BASE + italian), ("x-default", url_en)):
+            if source.count(f'rel="alternate" hreflang="{code}" href="{href}"') != 1:
+                errors.append(f"{current}: incorrect {code} alternate")
+        if 'class="theme-switch"' not in source:
+            errors.append(f"{current}: missing theme control")
+        if is_it and english.startswith("project"):
+            en_parser = PageParser()
+            en_parser.feed((ROOT / english).read_text(encoding="utf-8"))
+            if english == "projects.html":
+                expected_links = ["it-" + href for href in en_parser.hrefs if href.startswith("project-")]
+                actual_links = [href for href in parser.hrefs if href.startswith("it-project-")]
+            else:
+                expected_links = ["it-" + href for href in en_parser.adjacent]
+                actual_links = parser.adjacent
+            if expected_links != actual_links:
+                errors.append(f"{current}: project sequence differs from the English version")
+            for label in ("case-number", "section-index"):
+                pattern = rf'class="{label}"[^>]*>\s*(\d+)\s*<'
+                if re.findall(pattern, source) != re.findall(pattern, (ROOT / english).read_text(encoding="utf-8")):
+                    errors.append(f"{current}: inconsistent {label}")
+        for href in parser.hrefs:
+            local = urlsplit(href).path
+            if urlsplit(href).scheme or local in ("", peer) or not (local.endswith(".html") or local == "./"):
+                continue
+            if is_it != (local == "it.html" or local.startswith("it-")):
+                errors.append(f"{current}: unexpected language change at {href}")
+        card = Path("assets/social") / (page.stem + ".png")
+        image_url = BASE + card.as_posix()
+        if (f'property="og:image" content="{image_url}"' not in source
+                or f'name="twitter:image" content="{image_url}"' not in source):
+            errors.append(f"{current}: incorrect social image")
+        try:
+            with (ROOT / card).open("rb") as file:
+                header = file.read(24)
+            if (not header.startswith(b"\x89PNG\r\n\x1a\n") or len(header) != 24
+                    or struct.unpack(">II", header[16:]) != (1200, 630)):
+                errors.append(f"{card}: expected a 1200 x 630 PNG")
+            cards.add(card)
+        except OSError as error:
+            errors.append(f"{current}: missing social image ({error})")
+        demos = re.findall(r'<form [^>]*data-demo="(\w+)"', source)
+        required_demos = {
+            "lab.html": ["sales", "schema", "risk", "series"],
+            "project-the-first.html": ["sales"],
+            "project-parquet-info.html": ["schema"],
+            "project-portfolio-optimizer.html": ["risk"],
+            "teaching.html": ["series"],
+        }
+        if demos != required_demos.get(english, []):
+            errors.append(f"{current}: missing or unexpected experiments")
+        if demos and ('src="lab.js?' not in source or source.count('class="demo-fallback"') != len(demos)):
+            errors.append(f"{current}: check experiment scripts and static alternatives")
         expected = BASE + ("" if current == "index.html" else current)
         canonical = re.findall(r'<link rel="canonical" href="([^"]+)"', source)
         if canonical != [expected]: errors.append(f"{current}: canonical does not match public URL")
@@ -154,6 +219,11 @@ for page in HTML_FILES:
 for current, target, fragment in fragments:
     if fragment not in ids_by_file.get(target, set()):
         errors.append(f"{current}: missing anchor {target.name}#{fragment}")
+for page, ids in ids_by_file.items():
+    if page.name == "it.html" or page.name.startswith("it-"):
+        peer = "index.html" if page.name == "it.html" else page.name.removeprefix("it-")
+        if ids != ids_by_file.get(ROOT / peer):
+            errors.append(f"{page.name}: fragment links must survive language changes")
 for path in sorted(downloads):
     check_document(path)
 if sorted(project_index) != sorted(case_numbers):
@@ -186,4 +256,4 @@ if errors:
     print("Site checks failed:")
     for error in errors: print(f"- {error}")
     raise SystemExit(1)
-print(f"Site checks passed for {len(HTML_FILES)} HTML pages and {len(downloads)} linked documents.")
+print(f"Site checks passed for {len(HTML_FILES)} HTML pages, {len(cards)} social cards and {len(downloads)} linked documents.")

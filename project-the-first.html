@@ -9,7 +9,7 @@
   <meta property="og:description" content="How I connected AS400 and SQL data to Power BI at The First, defined shared KPIs and built dashboards for management and operations.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://kessal001.github.io/website/project-the-first.html">
-  <meta property="og:image" content="https://kessal001.github.io/website/CV/Luca_Pedersoli_LinkedIn.png">
+  <meta property="og:image" content="https://kessal001.github.io/website/assets/social/project-the-first.png">
   <link rel="canonical" href="https://kessal001.github.io/website/project-the-first.html">
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/images/favicon-64.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
@@ -17,8 +17,9 @@
   <link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="main.css?v=20261221-2">
-  <script src="nav.js?v=20261221" defer></script>
+  <script src="theme.js?v=20261221-3"></script>
+  <link rel="stylesheet" href="main.css?v=20261221-3">
+  <script src="nav.js?v=20261221-3" defer></script>
   <title>The First · From AS400 to Power BI — Luca Pedersoli</title>
   <script type="application/ld+json">
 {
@@ -39,15 +40,25 @@
   }
 }
 </script>
+  <link rel="stylesheet" href="lab.css?v=20261221-3">
+  <script src="lab.js?v=20261221-3" defer></script>
 <!-- Generated SEO: python scripts/update_seo.py -->
 <meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="alternate" hreflang="en" href="https://kessal001.github.io/website/project-the-first.html">
+<link rel="alternate" hreflang="it" href="https://kessal001.github.io/website/it-project-the-first.html">
+<link rel="alternate" hreflang="x-default" href="https://kessal001.github.io/website/project-the-first.html">
 <meta property="og:site_name" content="Luca Pedersoli">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The First · From AS400 to Power BI — Luca Pedersoli">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The First · From AS400 to Power BI — Luca Pedersoli">
 <meta name="twitter:description" content="How I connected AS400 and SQL data to Power BI at The First, defined shared KPIs and built dashboards for management and operations.">
-<meta name="twitter:image" content="https://kessal001.github.io/website/CV/Luca_Pedersoli_LinkedIn.png">
-<meta property="og:image:alt" content="The First · From AS400 to Power BI">
-<meta name="twitter:image:alt" content="The First · From AS400 to Power BI">
+<meta name="twitter:image" content="https://kessal001.github.io/website/assets/social/project-the-first.png">
+<meta name="twitter:image:alt" content="The First · From AS400 to Power BI — Luca Pedersoli">
 <link rel="sitemap" type="application/xml" href="sitemap.xml">
 <script type="application/ld+json">
 {
@@ -105,8 +116,30 @@
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
   <header class="site-header site-shell">
-    <a class="site-mark" href="./" aria-label="Luca Pedersoli, home"><svg class="logo" viewBox="0 0 44 22" width="37" height="18" aria-hidden="true"><path d="M19.5 10 Q22 6 24.5 10"/><circle cx="11" cy="11" r="8.5"/><circle cx="33" cy="11" r="8.5"/><circle class="logo__p" cx="11" cy="11" r="2.8"/><circle class="logo__p" cx="33" cy="11" r="2.8"/></svg><span class="site-mark__name">Luca Pedersoli</span></a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle__label">Menu</span><span class="nav-toggle__icon" aria-hidden="true"><i></i><i></i></span></button><nav aria-label="Primary navigation" id="site-nav"><ul class="site-nav"><li><a href="./">About</a></li><li><a href="projects.html" aria-current="page">Projects</a></li><li><a href="cv.html">Curriculum</a></li><li><a href="teaching.html">Teaching</a></li><li><a href="contact.html">Contact</a></li></ul><div class="nav-extra"><a href="mailto:luca.pedersoli@mail.polimi.it">luca.pedersoli@mail.polimi.it</a><a href="https://www.linkedin.com/in/luca-pedersoli" target="_blank" rel="me noopener noreferrer">LinkedIn ↗</a></div></nav>
+    <a class="site-mark" href="./" aria-label="Luca Pedersoli, home"><svg class="logo" viewBox="0 0 44 22" width="37" height="18" aria-hidden="true"><path d="M19.5 10 Q22 6 24.5 10"/><circle cx="11" cy="11" r="8.5"/><circle cx="33" cy="11" r="8.5"/><circle class="logo__p" cx="11" cy="11" r="2.8"/><circle class="logo__p" cx="33" cy="11" r="2.8"/></svg><span class="site-mark__name">Luca Pedersoli</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle__label">Menu</span><span class="nav-toggle__icon" aria-hidden="true"><i></i><i></i></span></button>
+    <nav aria-label="Primary navigation" id="site-nav">
+      <ul class="site-nav">
+        <li><a href="./">About</a></li>
+        <li><a href="projects.html" aria-current="page">Projects</a></li>
+        <li><a href="lab.html">Lab</a></li>
+        <li><a href="notes.html">Notes</a></li>
+        <li><a href="cv.html">CV</a></li>
+        <li><a href="teaching.html">Teaching</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-extra"><a href="mailto:luca.pedersoli@mail.polimi.it">luca.pedersoli@mail.polimi.it</a><a href="https://www.linkedin.com/in/luca-pedersoli" target="_blank" rel="me noopener noreferrer">LinkedIn ↗</a></div>
+    </nav>
+    <div class="site-tools">
+      <a class="language-switch" href="it-project-the-first.html" lang="it" hreflang="it" aria-label="IT · Versione italiana" title="Versione italiana" data-paired>IT</a>
+      <button class="theme-switch" type="button" aria-label="Dark theme" aria-pressed="false" title="Toggle theme" hidden>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path class="moon" d="M20.9 13A9 9 0 0 1 11 3.1a7 7 0 0 0 9.9 9.9Z"/>
+          <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></g>
+        </svg>
+      </button>
+    </div>
   </header>
 
   <main id="content" tabindex="-1" class="site-shell">
@@ -117,7 +150,9 @@
           <p class="eyebrow"><span class="section-index" aria-hidden="true">01</span> The First · Business intelligence</p>
           <h1><span>From AS400</span> to <em>Power&nbsp;BI</em></h1>
           <p class="project-deck">I led the rollout of a company-wide BI platform at The First. I worked with business leaders to define the KPIs, integrated AS400 and SQL data, and built dashboards for management and operations.</p>
-          <a class="project-link" href="#example">How to read the report <span aria-hidden="true">↓</span></a>
+          <div class="report-links"><a class="project-link" href="#sales">Try the sales simulation <span aria-hidden="true">↓</span></a>
+            <a class="project-link" href="#example">Check the calculation <span aria-hidden="true">↓</span></a>
+          </div>
         </div>
         <figure class="project-visual">
           <a class="figure-link" href="assets/projects/the-first-report.svg" target="_blank" rel="noopener noreferrer">
@@ -159,6 +194,36 @@
         </details>
       </section>
 
+      <section id="sales" class="experiment" aria-labelledby="sales-heading" tabindex="-1">
+      <div class="experiment-copy">
+        <p class="eyebrow">Try it · Retail sales</p>
+        <h2 id="sales-heading">Can one store miss its target while the network beats it?</h2>
+        <p>Change sales at store B. The other two stores stay at €62,000 and €54,000. Each has a €50,000 target.</p>
+        <a href="lab.html#sales">Open in the Lab <span aria-hidden="true">→</span></a>
+      </div>
+      <p class="demo-fallback">At €40,000, store B is €10,000 below target. The three stores together beat their €150,000 target by 4%.</p>
+      <form class="demo" data-demo="sales" aria-labelledby="sales-heading" hidden>
+        <div class="demo-result" role="status" aria-atomic="true">
+          <div class="demo-badge"><i aria-hidden="true"></i>Fictional data</div>
+          <div class="demo-output">
+            <p class="demo-label">Total sales · €150,000 target</p>
+            <p class="demo-stat"><strong data-total></strong> <b data-delta></b></p>
+            <div class="demo-bars" aria-hidden="true">
+              <div><b>A</b><span><i style="--size:88.5714%"></i></span><b>€62,000</b></div>
+              <div><b>B</b><span><i data-bar></i></span><b data-amount></b></div>
+              <div><b>C</b><span><i style="--size:77.1429%"></i></span><b>€54,000</b></div>
+            </div>
+          </div>
+          <p class="demo-readout" data-insight></p>
+        </div>
+        <div class="demo-controls">
+          <label class="dial"><span>Sales at store B</span> <b data-value>€40,000</b>
+            <input name="store" type="range" min="20" max="70" value="40" step="1" aria-label="Sales at store B"></label>
+          <div class="demo-actions"><button type="button" class="demo-target" data-target>Bring B to target</button><button type="reset">Reset</button></div>
+        </div>
+      </form>
+    </section>
+
       <div class="project-narrative">
         <section>
           <p class="project-narrative__label">Defining the measure</p>
@@ -171,9 +236,14 @@
           <p>I brought AS400 and SQL data into Power BI and automated internal data flows. The dashboards give management and operations a shared set of measures for monitoring performance.</p>
         </section>
       </div>
+      <section class="company-scale" aria-labelledby="scale-title">
+        <h2 id="scale-title">The First’s retail network</h2>
+        <p><strong>30 to 50+ stores</strong> As the network grew, I supported the business with analysis and systems integration, including work on acquisitions and a merger.</p>
+        <a href="cv.html#the-first">Experience and CV →</a>
+      </section>
       <footer class="project-footer">
         <p>My work at The First grew from a reporting internship into a role in business intelligence, analytics and software development.</p>
-        <div class="text-links"><a href="cv.html#the-first">Experience at The First →</a></div>
+        <div class="text-links"><a href="notes.html#reconciliation">How to reconcile a sales report →</a></div>
       </footer>
       <nav class="project-pagination" aria-label="Project navigation">
         <a href="projects.html">← Project index</a>

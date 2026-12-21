@@ -10,13 +10,18 @@ A minimal, editorial portfolio built for GitHub Pages.
 - `cv.html` — experience, education and CV downloads in PDF and DOCX
 - `teaching.html` — teaching archive and course materials
 - `contact.html` — contact details and professional profiles
-- `main.css`, `home.css` — shared visual system, responsive layout and homepage styles
-- `nav.js`, `home.js`, `avatar.js`, `contact.js` — mobile menu, optional motion, portrait and email copy controls
+- `lab.html`, `lab.css`, `lab.js` — four browser experiments also embedded in the related case studies and teaching archive
+- `notes.html` — short worked examples on reporting, KPI definitions and automation
+- `it.html`, `it-*.html` — Italian versions of the homepage and all other indexable pages
+- `main.css`, `home.css`, `theme.js` — visual system, responsive layout, light and dark palettes
+- `nav.js`, `home.js`, `avatar.js`, `contact.js` — mobile menu, language links, optional motion, portrait and email copy controls
 - `assets/` — project images, local WOFF2 fonts and their licences
 - `CV/` — Italian and English CVs in recruiter-ready PDF and editable DOCX formats, plus the current portrait
 - `scripts/check_site.py` — checks for links, anchors, case numbering, navigation, linked PDF and DOCX structure, SEO and HTML
 
-The portfolio uses semantic HTML, MathML and modern CSS. All pages, downloads and links work without JavaScript. The site needs no build or package installation. The sales example in the BI case uses fictional figures.
+The portfolio uses semantic HTML, MathML and modern CSS. Pages, language links and downloads work without JavaScript. The Lab provides a worked example when scripts are disabled. The site needs no build or package installation. Demonstrations use fictional data and run locally in the browser. The store counts in the professional experience describe the company’s growth, as reported in the CV.
+
+Edit both static language variants together, keeping the same fragment identifiers. The language switch links directly to the other version and preserves the fragment with JavaScript. An explicit theme selection is saved in browser storage when available. Otherwise the site follows the device preference.
 
 ## Local preview
 
@@ -36,6 +41,19 @@ python scripts/check_site.py
 
 GitHub Actions runs the same check on pushes and pull requests. The document checks catch empty files, damaged Word archives and malformed PDF headers or trailers. Open the downloads to check their content and layout. The third hyperbola exercise file is empty and deliberately unlinked until the original is available.
 
+### Optional browser checks and social images
+
+The following maintenance commands use Python Playwright and its Chromium binary. The tests start their own loopback server and close it afterwards.
+
+```powershell
+python -m pip install playwright
+python -m playwright install chromium
+python -B scripts/test_lab.py
+python -B scripts/render_social.py
+```
+
+The Lab tests exercise the four calculations, keyboard controls, reset actions, language switching, theme selection and static fallbacks. Edit the short sharing headlines in `scripts/render_social.py` before rendering new cards. Commit the 1200 × 630 PNGs under `assets/social/` with the corresponding pages. The renderer uses the original homepage portrait, logo and local fonts.
+
 ## Deployment
 
 GitHub Pages can publish the repository directly from the `master` branch. The public URL referenced in page metadata is:
@@ -51,7 +69,7 @@ python scripts/update_seo.py
 python scripts/check_site.py
 ```
 
-The refresh script derives social cards, page and breadcrumb JSON-LD and an XML
+The refresh script derives social metadata, hreflang links, page and breadcrumb JSON-LD and an XML
 sitemap with page images from the HTML. Authored Person and project facts remain
 in their existing JSON-LD blocks. All generated metadata is static HTML, available
 without JavaScript. The 404 page stays noindex and outside the sitemap. Dates are

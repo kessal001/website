@@ -29,7 +29,9 @@
     const enabled = !reduced.matches && !paused;
     root.classList.toggle("motion-enabled", enabled);
     motion.hidden = reduced.matches;
-    motion.textContent = paused ? "Resume motion" : "Pause motion";
+    motion.textContent = root.lang === "it"
+      ? (paused ? "Riprendi" : "Pausa")
+      : (paused ? "Resume motion" : "Pause motion");
     if (enabled) {
       window.addEventListener("scroll", requestPaint, { passive: true });
       window.addEventListener("resize", requestPaint);

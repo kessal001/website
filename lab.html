@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Four browser experiments by Luca Pedersoli on retail sales targets, data quality, correlation and series convergence. Explore each with sample data.">
+  <meta name="theme-color" content="#f6f4ef">
+  <meta property="og:title" content="Interactive Lab — Luca Pedersoli"><meta property="og:description" content="Four browser experiments by Luca Pedersoli on retail sales targets, data quality, correlation and series convergence. Explore each with sample data."><meta property="og:type" content="website"><meta property="og:url" content="https://kessal001.github.io/website/lab.html"><meta property="og:image" content="https://kessal001.github.io/website/assets/social/lab.png">
+  <link rel="canonical" href="https://kessal001.github.io/website/lab.html"><link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/images/favicon-64.png" type="image/png"><link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png"><link rel="manifest" href="site.webmanifest"><link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="theme.js?v=20261221-3"></script>
+  <link rel="stylesheet" href="main.css?v=20261221-3">
+  <script src="nav.js?v=20261221-3" defer></script>
+  <title>Interactive Lab — Luca Pedersoli</title>
+  <link rel="stylesheet" href="lab.css?v=20261221-3">
+  <script src="lab.js?v=20261221-3" defer></script>
+<!-- Generated SEO: python scripts/update_seo.py -->
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="alternate" hreflang="en" href="https://kessal001.github.io/website/lab.html">
+<link rel="alternate" hreflang="it" href="https://kessal001.github.io/website/it-lab.html">
+<link rel="alternate" hreflang="x-default" href="https://kessal001.github.io/website/lab.html">
+<meta property="og:site_name" content="Luca Pedersoli">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Interactive Lab — Luca Pedersoli">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Interactive Lab — Luca Pedersoli">
+<meta name="twitter:description" content="Four browser experiments by Luca Pedersoli on retail sales targets, data quality, correlation and series convergence. Explore each with sample data.">
+<meta name="twitter:image" content="https://kessal001.github.io/website/assets/social/lab.png">
+<meta name="twitter:image:alt" content="Interactive Lab — Luca Pedersoli">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://kessal001.github.io/website/lab.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Luca Pedersoli",
+          "item": "https://kessal001.github.io/website/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Interactive Lab",
+          "item": "https://kessal001.github.io/website/lab.html"
+        }
+      ]
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://kessal001.github.io/website/lab.html#webpage",
+      "url": "https://kessal001.github.io/website/lab.html",
+      "name": "Interactive Lab — Luca Pedersoli",
+      "description": "Four browser experiments by Luca Pedersoli on retail sales targets, data quality, correlation and series convergence. Explore each with sample data.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://kessal001.github.io/website/#website"
+      },
+      "about": {
+        "@id": "https://kessal001.github.io/website/#person"
+      },
+      "breadcrumb": {
+        "@id": "https://kessal001.github.io/website/lab.html#breadcrumb"
+      }
+    }
+  ]
+}
+</script>
+<!-- End generated SEO -->
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header site-shell">
+    <a class="site-mark" href="./" aria-label="Luca Pedersoli, home"><svg class="logo" viewBox="0 0 44 22" width="37" height="18" aria-hidden="true"><path d="M19.5 10 Q22 6 24.5 10"/><circle cx="11" cy="11" r="8.5"/><circle cx="33" cy="11" r="8.5"/><circle class="logo__p" cx="11" cy="11" r="2.8"/><circle class="logo__p" cx="33" cy="11" r="2.8"/></svg><span class="site-mark__name">Luca Pedersoli</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle__label">Menu</span><span class="nav-toggle__icon" aria-hidden="true"><i></i><i></i></span></button>
+    <nav aria-label="Primary navigation" id="site-nav">
+      <ul class="site-nav">
+        <li><a href="./">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="lab.html" aria-current="page">Lab</a></li>
+        <li><a href="notes.html">Notes</a></li>
+        <li><a href="cv.html">CV</a></li>
+        <li><a href="teaching.html">Teaching</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-extra"><a href="mailto:luca.pedersoli@mail.polimi.it">luca.pedersoli@mail.polimi.it</a><a href="https://www.linkedin.com/in/luca-pedersoli" target="_blank" rel="me noopener noreferrer">LinkedIn ↗</a></div>
+    </nav>
+    <div class="site-tools">
+      <a class="language-switch" href="it-lab.html" lang="it" hreflang="it" aria-label="IT · Versione italiana" title="Versione italiana" data-paired>IT</a>
+      <button class="theme-switch" type="button" aria-label="Dark theme" aria-pressed="false" title="Toggle theme" hidden>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path class="moon" d="M20.9 13A9 9 0 0 1 11 3.1a7 7 0 0 0 9.9 9.9Z"/>
+          <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></g>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="content" class="site-shell" tabindex="-1">
+    <header class="journal-intro">
+      <p class="eyebrow">Four experiments</p>
+      <h1>Interactive <em>Lab</em></h1>
+      <p>From retail sales to mathematical series. Try each example in your browser.</p>
+      <nav class="lab-jump" aria-label="Experiments">
+        <a href="#sales"><span>01</span> Retail sales</a>
+        <a href="#schema"><span>02</span> Data quality</a>
+        <a href="#risk"><span>03</span> Correlation</a>
+        <a href="#series"><span>04</span> Convergence</a>
+      </nav>
+    </header>
+    <section id="sales" class="experiment" aria-labelledby="sales-heading" tabindex="-1">
+      <div class="experiment-copy">
+        <p class="eyebrow">01 · Retail sales</p>
+        <h2 id="sales-heading">Can one store miss its target while the network beats it?</h2>
+        <p>Change sales at store B. The other two stores stay at €62,000 and €54,000. Each has a €50,000 target.</p>
+        <a href="project-the-first.html">Read the BI case study <span aria-hidden="true">→</span></a>
+      </div>
+      <p class="demo-fallback">At €40,000, store B is €10,000 below target. The three stores together beat their €150,000 target by 4%.</p>
+      <form class="demo" data-demo="sales" aria-labelledby="sales-heading" hidden>
+        <div class="demo-result" role="status" aria-atomic="true">
+          <div class="demo-badge"><i aria-hidden="true"></i>Fictional data</div>
+          <div class="demo-output">
+            <p class="demo-label">Total sales · €150,000 target</p>
+            <p class="demo-stat"><strong data-total></strong> <b data-delta></b></p>
+            <div class="demo-bars" aria-hidden="true">
+              <div><b>A</b><span><i style="--size:88.5714%"></i></span><b>€62,000</b></div>
+              <div><b>B</b><span><i data-bar></i></span><b data-amount></b></div>
+              <div><b>C</b><span><i style="--size:77.1429%"></i></span><b>€54,000</b></div>
+            </div>
+          </div>
+          <p class="demo-readout" data-insight></p>
+        </div>
+        <div class="demo-controls">
+          <label class="dial"><span>Sales at store B</span> <b data-value>€40,000</b>
+            <input name="store" type="range" min="20" max="70" value="40" step="1" aria-label="Sales at store B"></label>
+          <div class="demo-actions"><button type="button" class="demo-target" data-target>Bring B to target</button><button type="reset">Reset</button></div>
+        </div>
+      </form>
+    </section>
+    <section id="schema" class="experiment" aria-labelledby="schema-heading" tabindex="-1">
+      <div class="experiment-copy">
+        <p class="eyebrow">02 · Data quality</p>
+        <h2 id="schema-heading">Which column has gaps?</h2>
+        <p>Pick a column and filter by store. The count of distinct values excludes missing entries. This small table reproduces a profiling step from parquet_info.</p>
+        <a href="project-parquet-info.html">Explore parquet_info <span aria-hidden="true">→</span></a>
+      </div>
+      <p class="demo-fallback">Two of the eight rows have a missing quantity. Filtering to store A leaves three complete rows.</p>
+      <form class="demo" data-demo="schema" aria-labelledby="schema-heading" hidden>
+        <div class="demo-result">
+          <div class="demo-badge"><i aria-hidden="true"></i>Fictional data</div>
+          <div class="demo-output">
+            <table class="demo-table">
+              <caption class="demo-label">Sample sales lines</caption>
+              <thead><tr><th scope="col">Store</th><th scope="col">SKU</th><th scope="col">Quantity</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="demo-readout" data-insight role="status" aria-atomic="true"></p>
+        </div>
+        <div class="demo-controls">
+          <label class="dial">Profile column
+            <select name="column"><option value="0">Store</option><option value="1">SKU</option><option value="2" selected>Quantity</option></select></label>
+          <label class="dial">Store
+            <select name="filterBy"><option value="">All stores</option><option>A</option><option>B</option><option>C</option></select></label>
+          <div class="demo-actions"><button type="reset">Reset</button></div>
+        </div>
+      </form>
+    </section>
+    <section id="risk" class="experiment" aria-labelledby="risk-heading" tabindex="-1">
+      <div class="experiment-copy">
+        <p class="eyebrow">03 · Correlation</p>
+        <h2 id="risk-heading">What changes when two series move together?</h2>
+        <p>Combine two simulated series with standard deviations of 10% and 20%. The curve shows the volatility of their weighted average as the weight of A increases.</p>
+        <a href="project-portfolio-optimizer.html">Explore Portfolio Optimizer <span aria-hidden="true">→</span></a>
+      </div>
+      <p class="demo-fallback">With equal weights and zero correlation, volatility is about 11.18%. It rises to 15% at a correlation of 1.</p>
+      <form class="demo" data-demo="risk" aria-labelledby="risk-heading" hidden>
+        <div class="demo-result" role="status" aria-atomic="true">
+          <div class="demo-badge"><i aria-hidden="true"></i>Fictional data</div>
+          <div class="demo-output">
+            <p class="demo-label">Combined volatility</p>
+            <p class="demo-stat"><strong data-total></strong></p>
+            <div class="demo-plot" aria-hidden="true">
+              <svg viewBox="0 0 480 172" fill="none" stroke="currentColor">
+                <path d="M12 14V158H468M12 110H468M12 62H468" stroke="var(--line)"/>
+                <path data-path="" stroke="var(--accent)" stroke-width="4" stroke-linejoin="round"/>
+                <path data-guide="" stroke-dasharray="4 4"/><circle data-point="" r="7" fill="var(--c3)" stroke="#111" stroke-width="3"/>
+              </svg>
+              <div><span>B 100%</span><span>A 100%</span></div>
+            </div>
+          </div>
+          <p class="demo-readout" data-insight></p>
+        </div>
+        <div class="demo-controls">
+          <label class="dial"><span>Weight of A</span> <b data-value>50%</b>
+            <input name="weight" type="range" min="0" max="100" value="50" step="1" aria-label="Weight of A"></label>
+          <label class="dial"><span>Correlation</span> <b data-rho>0</b>
+            <input name="correlation" type="range" min="-100" max="100" value="0" step="5" aria-label="Correlation"></label>
+          <div class="demo-actions"><button type="reset">Reset</button></div>
+        </div>
+      </form>
+    </section>
+    <section id="series" class="experiment" aria-labelledby="series-heading" tabindex="-1">
+      <div class="experiment-copy">
+        <p class="eyebrow">04 · Convergence</p>
+        <h2 id="series-heading">How close can a finite sum get to π²/6?</h2>
+        <p>Start at 1 and add the reciprocal of each successive square. Each new term is smaller. Follow the remaining gap to the dashed line.</p>
+        <a href="teaching.html">Browse teaching materials <span aria-hidden="true">→</span></a>
+      </div>
+      <p class="demo-fallback">After ten terms the sum is about 1.549768. The limit is about 1.644934.</p>
+      <form class="demo" data-demo="series" aria-labelledby="series-heading" hidden>
+        <div class="demo-result" role="status" aria-atomic="true">
+          <div class="demo-badge"><i aria-hidden="true"></i>Basel problem</div>
+          <div class="demo-output">
+            <p class="demo-label">Partial sum · 1 + 1/4 + 1/9 + … + 1/n²</p>
+            <p class="demo-stat"><strong data-total></strong></p>
+            <div class="demo-plot" aria-hidden="true">
+              <svg viewBox="0 0 480 172" fill="none" stroke="currentColor">
+                <path d="M12 14V158H468M12 110H468M12 62H468" stroke="var(--line)"/>
+                <path d="M12 14H468" class="demo-limit"/><path data-path="" stroke="var(--accent)" stroke-width="4" stroke-linejoin="round"/>
+                <path data-guide="" stroke-dasharray="4 4"/><circle data-point="" r="7" fill="var(--c3)" stroke="#111" stroke-width="3"/>
+              </svg>
+              <div><span>n = 1</span><span>n = 100</span></div>
+            </div>
+          </div>
+          <p class="demo-readout" data-insight></p>
+        </div>
+        <div class="demo-controls">
+          <label class="dial"><span>Number of terms</span> <b data-value>10</b>
+            <input name="terms" type="range" min="1" max="100" value="10" step="1" aria-label="Number of terms"></label>
+          <div class="demo-actions"><button type="reset">Reset</button></div>
+        </div>
+      </form>
+    </section>
+    <p class="journal-next"><a href="notes.html">Behind the numbers · Read the field notes →</a></p>
+  </main>
+
+  <footer class="site-footer site-shell">
+    <p>© Luca Pedersoli, 2026</p>
+    <p><a href="contact.html">Get in touch</a></p>
+  </footer>
+</body>
+</html>

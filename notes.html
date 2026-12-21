@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Three worked examples by Luca Pedersoli on reconciling AS400 and Power BI, defining the average receipt and safely repeating a data import.">
+  <meta name="theme-color" content="#f6f4ef">
+  <meta property="og:title" content="Behind the Numbers · Field Notes — Luca Pedersoli"><meta property="og:description" content="Three worked examples by Luca Pedersoli on reconciling AS400 and Power BI, defining the average receipt and safely repeating a data import."><meta property="og:type" content="website"><meta property="og:url" content="https://kessal001.github.io/website/notes.html"><meta property="og:image" content="https://kessal001.github.io/website/assets/social/notes.png">
+  <link rel="canonical" href="https://kessal001.github.io/website/notes.html"><link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/images/favicon-64.png" type="image/png"><link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png"><link rel="manifest" href="site.webmanifest"><link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="theme.js?v=20261221-3"></script>
+  <link rel="stylesheet" href="main.css?v=20261221-3">
+  <script src="nav.js?v=20261221-3" defer></script>
+  <title>Behind the Numbers · Field Notes — Luca Pedersoli</title>
+  <link rel="stylesheet" href="lab.css?v=20261221-3">
+<!-- Generated SEO: python scripts/update_seo.py -->
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="alternate" hreflang="en" href="https://kessal001.github.io/website/notes.html">
+<link rel="alternate" hreflang="it" href="https://kessal001.github.io/website/it-notes.html">
+<link rel="alternate" hreflang="x-default" href="https://kessal001.github.io/website/notes.html">
+<meta property="og:site_name" content="Luca Pedersoli">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Behind the Numbers · Field Notes — Luca Pedersoli">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Behind the Numbers · Field Notes — Luca Pedersoli">
+<meta name="twitter:description" content="Three worked examples by Luca Pedersoli on reconciling AS400 and Power BI, defining the average receipt and safely repeating a data import.">
+<meta name="twitter:image" content="https://kessal001.github.io/website/assets/social/notes.png">
+<meta name="twitter:image:alt" content="Behind the Numbers · Field Notes — Luca Pedersoli">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://kessal001.github.io/website/notes.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Luca Pedersoli",
+          "item": "https://kessal001.github.io/website/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Behind the Numbers · Field Notes",
+          "item": "https://kessal001.github.io/website/notes.html"
+        }
+      ]
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://kessal001.github.io/website/notes.html#webpage",
+      "url": "https://kessal001.github.io/website/notes.html",
+      "name": "Behind the Numbers · Field Notes — Luca Pedersoli",
+      "description": "Three worked examples by Luca Pedersoli on reconciling AS400 and Power BI, defining the average receipt and safely repeating a data import.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://kessal001.github.io/website/#website"
+      },
+      "about": {
+        "@id": "https://kessal001.github.io/website/#person"
+      },
+      "breadcrumb": {
+        "@id": "https://kessal001.github.io/website/notes.html#breadcrumb"
+      }
+    }
+  ]
+}
+</script>
+<!-- End generated SEO -->
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header site-shell">
+    <a class="site-mark" href="./" aria-label="Luca Pedersoli, home"><svg class="logo" viewBox="0 0 44 22" width="37" height="18" aria-hidden="true"><path d="M19.5 10 Q22 6 24.5 10"/><circle cx="11" cy="11" r="8.5"/><circle cx="33" cy="11" r="8.5"/><circle class="logo__p" cx="11" cy="11" r="2.8"/><circle class="logo__p" cx="33" cy="11" r="2.8"/></svg><span class="site-mark__name">Luca Pedersoli</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle__label">Menu</span><span class="nav-toggle__icon" aria-hidden="true"><i></i><i></i></span></button>
+    <nav aria-label="Primary navigation" id="site-nav">
+      <ul class="site-nav">
+        <li><a href="./">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="lab.html">Lab</a></li>
+        <li><a href="notes.html" aria-current="page">Notes</a></li>
+        <li><a href="cv.html">CV</a></li>
+        <li><a href="teaching.html">Teaching</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-extra"><a href="mailto:luca.pedersoli@mail.polimi.it">luca.pedersoli@mail.polimi.it</a><a href="https://www.linkedin.com/in/luca-pedersoli" target="_blank" rel="me noopener noreferrer">LinkedIn ↗</a></div>
+    </nav>
+    <div class="site-tools">
+      <a class="language-switch" href="it-notes.html" lang="it" hreflang="it" aria-label="IT · Versione italiana" title="Versione italiana" data-paired>IT</a>
+      <button class="theme-switch" type="button" aria-label="Dark theme" aria-pressed="false" title="Toggle theme" hidden>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path class="moon" d="M20.9 13A9 9 0 0 1 11 3.1a7 7 0 0 0 9.9 9.9Z"/>
+          <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></g>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="content" class="site-shell" tabindex="-1">
+    <header class="journal-intro">
+      <p class="eyebrow">Field notes · Data &amp; operations</p>
+      <h1>Behind the <em>numbers</em></h1>
+      <p>Three practical checks for a retail report. All the figures and scenarios in these notes are illustrative.</p>
+      <nav class="lab-jump" aria-label="Field notes"><a href="#reconciliation"><span>01</span> AS400 → Power BI</a><a href="#kpi"><span>02</span> KPI design</a><a href="#automation"><span>03</span> Automation</a></nav>
+    </header>
+    <article class="note" id="reconciliation" aria-labelledby="reconciliation-heading">
+      <header>
+        <p class="eyebrow">01 · AS400 → Power BI</p>
+        <h2 id="reconciliation-heading">Where did those extra sales come from?</h2>
+      </header>
+      <div class="note-body">
+        <p>A store closes the day at €1,240 in AS400. The Power BI report shows €1,320. Before changing the measure, I would trace the same store and closing date through the SQL extract and the model.</p>
+        <p class="worked">AS400 · 12 lines · €1,240<br>SQL before the join · 12 lines · €1,240<br>SQL after the join · 13 lines · €1,320</p>
+        <p>The first difference appears when products are matched to categories. One €80 receipt line matches two versions of the same product. The report adds up all 13 rows correctly. The extra row is already present in SQL.</p>
+        <p><strong>Check the match at the time of sale.</strong> If category assignments have validity dates, choose the one valid on the receipt date. Then verify that every original line has exactly one match. Removing duplicates by amount could also erase a genuine second sale.</p>
+        <a href="project-the-first.html">See the BI project <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+    <article class="note" id="kpi" aria-labelledby="kpi-heading">
+      <header>
+        <p class="eyebrow">02 · KPI design</p>
+        <h2 id="kpi-heading">What does “average receipt” mean?</h2>
+      </header>
+      <div class="note-body">
+        <p>Two managers open the same report. One wants to know how much a customer spent at checkout. The other wants to know how much revenue remained after returns. Both ask for the average receipt.</p>
+        <p class="worked">100 sales receipts · €5,000<br>Separate returns · €300<br>At checkout · €5,000 / 100 = €50<br>After returns · €4,700 / 100 = €47</p>
+        <p>Here the denominator counts completed sales receipts and excludes return slips. A return processed today can refer to last month’s purchase, so the second figure also reflects the timing of refunds.</p>
+        <p><strong>Write the definition next to the number.</strong> Specify the period, whether tax is included, which documents count and what to show on days with no sales receipts. In this example I would show a dash when the denominator is zero.</p>
+        <a href="lab.html#sales">Try the sales simulation <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+    <article class="note" id="automation" aria-labelledby="automation-heading">
+      <header>
+        <p class="eyebrow">03 · Automation</p>
+        <h2 id="automation-heading">Can the same file arrive twice?</h2>
+      </header>
+      <div class="note-body">
+        <p>The morning import copies a file into a reporting table. The database saves all 240 lines, then the connection drops before the job records success. A retry is about to import the same sales again.</p>
+        <p class="worked">First load · 240 lines<br>Same file retried · 0 new lines<br>Expected total · 240 lines</p>
+        <p>I would first identify a sale line by its source, store, till, business date, receipt number and line number. The key must be checked against the actual source. A file name alone can change when a file is resent.</p>
+        <p><strong>Test a retry and a correction separately.</strong> Load the same file twice and compare row counts and totals. Then change one quantity with the same key. The import should flag that difference or apply a documented correction rule. Silently skipping it would hide a real update.</p>
+        <a href="lab.html#schema">Try the column profiler <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+    <p class="journal-next"><a href="lab.html">Open the Interactive Lab →</a></p>
+  </main>
+
+  <footer class="site-footer site-shell">
+    <p>© Luca Pedersoli, 2026</p>
+    <p><a href="contact.html">Get in touch</a></p>
+  </footer>
+</body>
+</html>
