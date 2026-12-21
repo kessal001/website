@@ -14,7 +14,11 @@
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/images/favicon-64.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600&amp;family=Inter+Tight:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"><link rel="stylesheet" href="main.css?v=2026111307"><script>document.documentElement.classList.add("has-nav-js")</script><script src="nav.js?v=2026111307" defer></script>
+  <link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="main.css?v=20261221">
+  <script src="nav.js?v=20261221" defer></script>
   <title>CV: Experience, Education &amp; Skills — Luca Pedersoli</title>
 <!-- Generated SEO: python scripts/update_seo.py -->
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -74,7 +78,7 @@
   <a class="skip-link" href="#content">Skip to content</a>
 
   <header class="site-header site-shell">
-    <a class="site-mark" href="./" aria-label="Luca Pedersoli, home"><svg class="logo" viewBox="0 0 44 22" width="37" height="18" aria-hidden="true"><path d="M19.5 10 Q22 6 24.5 10"/><circle cx="11" cy="11" r="8.5"/><circle cx="33" cy="11" r="8.5"/><circle class="logo__p" cx="11" cy="11" r="2.8"/><circle class="logo__p" cx="33" cy="11" r="2.8"/></svg><span class="site-mark__name">Luca Pedersoli</span>
+    <a class="site-mark" href="./" aria-label="Luca Pedersoli Milano, home"><svg class="logo" viewBox="0 0 44 22" width="37" height="18" aria-hidden="true"><path d="M19.5 10 Q22 6 24.5 10"/><circle cx="11" cy="11" r="8.5"/><circle cx="33" cy="11" r="8.5"/><circle class="logo__p" cx="11" cy="11" r="2.8"/><circle class="logo__p" cx="33" cy="11" r="2.8"/></svg><span class="site-mark__name">Luca Pedersoli</span>
       <span class="site-mark__place">Milano</span>
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle__label">Menu</span><span class="nav-toggle__icon" aria-hidden="true"><i></i><i></i></span></button><nav aria-label="Primary navigation" id="site-nav">
@@ -88,43 +92,83 @@
     </nav>
   </header>
 
-  <main id="content" class="site-shell">
-    <section class="page-intro" aria-labelledby="page-title">
-      <div class="section-index" aria-hidden="true">CV</div>
+  <main id="content" tabindex="-1" class="site-shell">
+    <header class="cv-intro">
       <div>
         <p class="eyebrow">Curriculum vitae</p>
-        <h1 id="page-title">Experience &amp;<br>education</h1>
-        <p class="page-intro__lead">A professional path connecting data, business intelligence, software development and the discipline of teaching.</p>
+        <h1>Experience &amp; <em>education</em></h1>
+        <p class="print-contact">Milan, Italy · luca.pedersoli@mail.polimi.it · linkedin.com/in/luca-pedersoli</p>
       </div>
-      <aside class="page-intro__aside">
-        <p>Download the full CV in the preferred language. PDF is recommended for sharing; the editable Word files remain available.</p>
-        <ul class="download-list">
-          <li>
-            <a href="CV/CV_Luca_Pedersoli_Generale_EN.pdf" download>
-              <span>English CV</span><span>PDF</span>
-            </a>
-          </li>
-          <li>
-            <a href="CV/CV_Luca_Pedersoli_Generale_IT.pdf" download>
-              <span>CV italiano</span><span>PDF</span>
-            </a>
-          </li>
-          <li>
-            <a href="CV/CV_Luca_Pedersoli_Generale_EN.docx" download>
-              <span>English CV — editable</span><span>DOCX</span>
-            </a>
-          </li>
-          <li>
-            <a href="CV/CV_Luca_Pedersoli_Generale_IT.docx" download>
-              <span>CV italiano — modificabile</span><span>DOCX</span>
-            </a>
-          </li>
-        </ul>
-      </aside>
-    </section>
+      <ul class="download-list" aria-label="Download a CV">
+        <li>
+          <span>English CV</span>
+          <a href="CV/CV_Luca_Pedersoli_Generale_EN.pdf" download hreflang="en" aria-label="PDF, English CV">PDF</a>
+          <a href="CV/CV_Luca_Pedersoli_Generale_EN.docx" download hreflang="en" aria-label="DOCX, editable English CV">DOCX</a>
+        </li>
+        <li lang="it">
+          <span>CV italiano</span>
+          <a href="CV/CV_Luca_Pedersoli_Generale_IT.pdf" download hreflang="it" aria-label="PDF, CV italiano">PDF</a>
+          <a href="CV/CV_Luca_Pedersoli_Generale_IT.docx" download hreflang="it" aria-label="DOCX, CV italiano modificabile">DOCX</a>
+        </li>
+      </ul>
+    </header>
 
     <section class="cv-section" aria-label="Curriculum details">
       <div class="cv-grid">
+        <div class="cv-main">
+          <h2>Experience</h2>
+          <div class="record-list">
+            <article class="record" id="the-first">
+              <p class="record__date"><time datetime="2025-06">Jun 2025</time> – present</p>
+              <div>
+                <h3>The First Spa</h3>
+                <p class="record__role">Business Intelligence, Data Analytics &amp; Software Development Specialist · Milan</p>
+                <ul>
+                  <li>Led the rollout of a company-wide <a href="project-the-first.html">Power BI reporting platform</a>, integrating AS400 and SQL data for management and operations.</li>
+                  <li>Worked with business leaders to agree on KPI definitions and common reporting standards.</li>
+                  <li>Automated data flows and integrated systems to reduce manual reporting work.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="record">
+              <p class="record__date"><time datetime="2024-11">Nov 2024</time> – <time datetime="2025-06">Jun 2025</time></p>
+              <div>
+                <h3>The First Spa</h3>
+                <p class="record__role">IT Intern · Milan</p>
+                <ul>
+                  <li>Supported Business Intelligence and reporting through data preparation, validation, user support and work with enterprise systems.</li>
+                  <li>Worked across functions to translate operational needs into structured IT solutions and improve reporting processes.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="record">
+              <p class="record__date"><time datetime="2023-09">Sep 2023</time> – <time datetime="2025-12">Dec 2025</time></p>
+              <div>
+                <h3>Freelance</h3>
+                <p class="record__role">Web Developer · Next.js &amp; modern web technologies</p>
+                <ul>
+                  <li>Designed and built scalable frontend and full-stack applications with Next.js, TypeScript, PostgreSQL, REST APIs, GraphQL and deployment tools.</li>
+                  <li>Delivered tailored solutions for businesses and professionals, combining analytical problem-solving with software development.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="record">
+              <p class="record__date"><time datetime="2022-09">Sep 2022</time> – <time datetime="2025-06">Jun 2025</time></p>
+              <div>
+                <h3>Istituto Zaccaria</h3>
+                <p class="record__role">Teacher · Milan</p>
+                <ul>
+                  <li>Taught mathematics at high-school level and developed tailored lesson plans.</li>
+                  <li>Used technology to support instruction, participation and student engagement.</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+
         <aside class="cv-sidebar">
           <section aria-labelledby="education-title">
             <h2 id="education-title">Education</h2>
@@ -132,12 +176,12 @@
               <li>
                 <strong>MSc, Mathematical Engineering</strong>
                 <span>Politecnico di Milano</span>
-                <span>2024—2026</span>
+                <span>2024–2026 · Degree awarded</span>
               </li>
               <li>
                 <strong>BSc, Computer Engineering</strong>
                 <span>Politecnico di Milano</span>
-                <span>2020—2024</span>
+                <span>2020–2024</span>
               </li>
             </ul>
           </section>
@@ -152,7 +196,7 @@
           </section>
 
           <section aria-labelledby="projects-title">
-            <h2 id="projects-title">Projects</h2>
+            <h2 id="projects-title">Other projects</h2>
             <ul class="compact-list">
               <li>
                 <strong><a href="project-parquet-info.html">parquet_info</a></strong>
@@ -175,6 +219,10 @@
                 <span>Risk analytics and walk-forward optimization</span>
               </li>
               <li>
+                <strong><a href="project-frog-and-toad.html">Frog and Toad</a></strong>
+                <span>Italian translation</span>
+              </li>
+              <li>
                 <strong>Borsaract.com</strong>
                 <span>Founder</span>
               </li>
@@ -189,60 +237,6 @@
             </div>
           </section>
         </aside>
-
-        <div class="cv-main">
-          <h2>Experience</h2>
-          <div class="record-list">
-            <article class="record">
-              <p class="record__date"><time datetime="2025-06">Jun 2025</time>—present</p>
-              <div>
-                <h3>The First Spa</h3>
-                <p class="record__role">Business Intelligence, Data Analytics &amp; Software Development Specialist · Milan</p>
-                <ul>
-                  <li>Led the end-to-end implementation of a company-wide Business Intelligence solution, integrating legacy AS400 data into executive Power BI dashboards for KPI and performance monitoring.</li>
-                  <li>Partnered with business leaders to define KPIs, reporting standards and performance frameworks, strengthening data governance and decision-making.</li>
-                  <li>Developed automation and software solutions to streamline data flows and internal processes.</li>
-                </ul>
-              </div>
-            </article>
-
-            <article class="record">
-              <p class="record__date"><time datetime="2024-11">Nov 2024</time>—<time datetime="2025-06">Jun 2025</time></p>
-              <div>
-                <h3>The First Spa</h3>
-                <p class="record__role">IT Intern · Milan</p>
-                <ul>
-                  <li>Supported Business Intelligence and reporting through data preparation, validation, user support and work with enterprise systems.</li>
-                  <li>Worked across functions to translate operational needs into structured IT solutions and improve reporting processes.</li>
-                </ul>
-              </div>
-            </article>
-
-            <article class="record">
-              <p class="record__date"><time datetime="2023-09">Sep 2023</time>—<time datetime="2025-12">Dec 2025</time></p>
-              <div>
-                <h3>Freelance</h3>
-                <p class="record__role">Web Developer · Next.js &amp; modern web technologies</p>
-                <ul>
-                  <li>Designed and built scalable frontend and full-stack applications with Next.js, TypeScript, PostgreSQL, REST APIs, GraphQL and deployment tools.</li>
-                  <li>Delivered tailored solutions for businesses and professionals, combining analytical problem-solving with software development.</li>
-                </ul>
-              </div>
-            </article>
-
-            <article class="record">
-              <p class="record__date"><time datetime="2022-09">Sep 2022</time>—<time datetime="2025-06">Jun 2025</time></p>
-              <div>
-                <h3>Istituto Zaccaria</h3>
-                <p class="record__role">Teacher · Milan</p>
-                <ul>
-                  <li>Taught mathematics at high-school level and developed tailored lesson plans.</li>
-                  <li>Used technology to support instruction, participation and student engagement.</li>
-                </ul>
-              </div>
-            </article>
-          </div>
-        </div>
       </div>
     </section>
   </main>

@@ -10,30 +10,31 @@ A minimal, editorial portfolio built for GitHub Pages.
 - `cv.html` — experience, education and CV downloads in PDF and DOCX
 - `teaching.html` — teaching archive and course materials
 - `contact.html` — contact details and professional profiles
-- `main.css` — the complete visual system and responsive layout
-- `assets/` — local, pinned project imagery and responsive portrait files
+- `main.css`, `home.css` — shared visual system, responsive layout and homepage styles
+- `nav.js`, `home.js`, `avatar.js`, `contact.js` — mobile menu, optional motion, portrait and email copy controls
+- `assets/` — project images, local WOFF2 fonts and their licences
 - `CV/` — Italian and English CVs in recruiter-ready PDF and editable DOCX formats, plus the current portrait
-- `scripts/check_site.py` — dependency-free checks for links, metadata and HTML structure
+- `scripts/check_site.py` — checks for links, anchors, case numbering, navigation, linked PDF and DOCX structure, SEO and HTML
 
-The site intentionally uses semantic HTML, native MathML and modern CSS instead of a JavaScript framework. There is no build step, dependency installation or generated output to maintain. Project images are kept locally so the published pages do not depend on raw GitHub assets at runtime.
+The portfolio uses semantic HTML, MathML and modern CSS. All pages, downloads and links work without JavaScript. The site needs no build or package installation. The sales example in the BI case uses fictional figures.
 
 ## Local preview
 
-From the repository root:
+Run the preview from the repository root with Python 3.10 or later.
 
 ```powershell
-python -m http.server 4173 --bind 127.0.0.1
+python scripts/preview.py
 ```
 
-Then open `http://127.0.0.1:4173/`.
+Open [the local portfolio](http://127.0.0.1:4173/website/). The preview mirrors the GitHub Pages prefix and 404 page on loopback. Use `--port 4174` if 4173 is occupied. Press Ctrl+C to stop the server.
 
-Before publishing, run:
+Check the site before publishing.
 
 ```powershell
 python scripts/check_site.py
 ```
 
-The same check runs automatically on pushes and pull requests through GitHub Actions.
+GitHub Actions runs the same check on pushes and pull requests. The document checks catch empty files, damaged Word archives and malformed PDF headers or trailers. Open the downloads to check their content and layout. The third hyperbola exercise file is empty and deliberately unlinked until the original is available.
 
 ## Deployment
 

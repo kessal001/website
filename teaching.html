@@ -14,7 +14,11 @@
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/images/favicon-64.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600&amp;family=Inter+Tight:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"><link rel="stylesheet" href="main.css?v=2026111307"><script>document.documentElement.classList.add("has-nav-js")</script><script src="nav.js?v=2026111307" defer></script>
+  <link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="main.css?v=20261221">
+  <script src="nav.js?v=20261221" defer></script>
   <title>Mathematics Teaching &amp; Course Materials — Luca Pedersoli</title>
 <!-- Generated SEO: python scripts/update_seo.py -->
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -54,7 +58,7 @@
       "url": "https://kessal001.github.io/website/teaching.html",
       "name": "Mathematics Teaching & Course Materials — Luca Pedersoli",
       "description": "Archivio didattico di Luca Pedersoli: materiali ed esercizi di matematica applicata.",
-      "inLanguage": "en",
+      "inLanguage": "it",
       "isPartOf": {
         "@id": "https://kessal001.github.io/website/#website"
       },
@@ -74,7 +78,7 @@
   <a class="skip-link" href="#content">Vai al contenuto</a>
 
   <header class="site-header site-shell">
-    <a class="site-mark" href="./" aria-label="Luca Pedersoli, home"><svg class="logo" viewBox="0 0 44 22" width="37" height="18" aria-hidden="true"><path d="M19.5 10 Q22 6 24.5 10"/><circle cx="11" cy="11" r="8.5"/><circle cx="33" cy="11" r="8.5"/><circle class="logo__p" cx="11" cy="11" r="2.8"/><circle class="logo__p" cx="33" cy="11" r="2.8"/></svg><span class="site-mark__name">Luca Pedersoli</span>
+    <a class="site-mark" href="./" aria-label="Luca Pedersoli Milano, home"><svg class="logo" viewBox="0 0 44 22" width="37" height="18" aria-hidden="true"><path d="M19.5 10 Q22 6 24.5 10"/><circle cx="11" cy="11" r="8.5"/><circle cx="33" cy="11" r="8.5"/><circle class="logo__p" cx="11" cy="11" r="2.8"/><circle class="logo__p" cx="33" cy="11" r="2.8"/></svg><span class="site-mark__name">Luca Pedersoli</span>
       <span class="site-mark__place">Milano</span>
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle__label">Menu</span><span class="nav-toggle__icon" aria-hidden="true"><i></i><i></i></span></button><nav aria-label="Navigazione principale" id="site-nav">
@@ -88,23 +92,22 @@
     </nav>
   </header>
 
-  <main id="content" class="site-shell">
+  <main id="content" tabindex="-1" class="site-shell" lang="it">
     <section class="page-intro" aria-labelledby="page-title">
       <div class="section-index" aria-hidden="true">T</div>
       <div>
         <p class="eyebrow">Didattica</p>
-        <h1 id="page-title">Teaching<br>archive</h1>
-        <p class="page-intro__lead">Una piccola raccolta di materiali usati nell’insegnamento della matematica: dispense di riferimento, esercizi e percorsi per il liceo.</p>
+        <h1 id="page-title">Materiali di <em>matematica</em></h1>
+        <p class="page-intro__lead">Dispense, esercizi e attività interattive per il liceo.</p>
       </div>
       <aside class="page-intro__aside">
         <p>Attività didattica presso l’Istituto Zaccaria di Milano, 2022—2025.</p>
-        <p>I documenti locali si possono scaricare direttamente; le fonti esterne si aprono in una nuova scheda.</p>
+        <p>Puoi scaricare i PDF direttamente. Le risorse esterne si aprono in una nuova scheda.</p>
       </aside>
     </section>
 
     <section class="teaching-section" aria-labelledby="materials-title">
       <h2 id="materials-title">Corsi e materiali</h2>
-      <p class="teaching-intro">L’archivio mantiene la struttura originaria dei corsi, ma rende più chiari titoli, formati e provenienza di ogni risorsa.</p>
 
       <article class="course">
         <div>
@@ -144,19 +147,31 @@
           <h3>Iperboli</h3>
         </div>
         <div>
-          <p class="course__description">Tre serie di esercizi dedicate allo studio e alla rappresentazione delle iperboli.</p>
+          <p class="course__description">Due serie di esercizi sullo studio e sulla rappresentazione delle iperboli.</p>
           <ul class="resource-list">
             <li class="resource">
               <a href="files/iperbole1.pdf" download>Iperboli — esercizi 1</a>
-              <span class="resource__meta">PDF · download</span>
+              <span class="resource__meta">PDF · 2 pagine</span>
             </li>
             <li class="resource">
               <a href="files/iperbole2.pdf" download>Iperboli — esercizi 2</a>
-              <span class="resource__meta">PDF · download</span>
+              <span class="resource__meta">PDF · 2 pagine</span>
             </li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="course">
+        <div>
+          <p class="course__code">Laboratorio</p>
+          <h3>Modelli matematici</h3>
+        </div>
+        <div>
+          <p class="course__description">Un esempio interattivo per leggere un sistema di equazioni attraverso i suoi grafici.</p>
+          <ul class="resource-list">
             <li class="resource">
-              <a href="files/iperbole3.docx" download>Iperboli — esercizi 3</a>
-              <span class="resource__meta">DOCX · download</span>
+              <a href="project-epidemic-lab.html" hreflang="en">Epidemic Lab — il progetto</a>
+              <span class="resource__meta">Scheda in inglese</span>
             </li>
           </ul>
         </div>

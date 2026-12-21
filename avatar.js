@@ -1,13 +1,11 @@
-/* Hero avatar: a self-portrait drawn with charts.
- * The SVG is complete and static on its own; this adds live data, eye tracking,
- * blinking, parallax and the "Refresh data" button. */
+/* The portrait is a static SVG enhanced with a playful, randomised remix. */
 (() => {
   const fig = document.querySelector(".av");
   const svg = fig && fig.querySelector(".av__svg");
   if (!svg) return;
 
   const NS = "http://www.w3.org/2000/svg";
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const animated = () => document.documentElement.classList.contains("motion-enabled");
   const rand = (a, b) => a + Math.random() * (b - a);
   const lerp = (a, b, t) => a + (b - a) * t;
 
@@ -82,7 +80,7 @@
     fig.classList.remove("is-refreshing");
     void fig.offsetWidth; // restart the CSS flash
     fig.classList.add("is-refreshing");
-    if (reduce) settle();
+    if (!animated()) settle();
   };
   const settle = () => {
     bars.forEach((b) => { b.cur = b.target; b.el.setAttribute("height", b.cur.toFixed(1)); b.el.setAttribute("y", (b.bottom - b.cur).toFixed(1)); });
@@ -90,15 +88,17 @@
     smilePts.forEach((p) => { p.cur = p.target; });
     drawSmile();
   };
-  if (button) button.addEventListener("click", refresh);
+  if (button) {
+    button.hidden = false;
+    button.addEventListener("click", refresh);
+  }
   svg.addEventListener("click", refresh);
-
-  if (reduce) return;
 
   /* ---- pointer: eyes + parallax ---- */
   const layers = Array.from(svg.querySelectorAll("[data-depth]")).map((el) => ({ el, depth: Number(el.dataset.depth) }));
   const look = { x: 0, y: 0, tx: 0, ty: 0 };
   addEventListener("pointermove", (e) => {
+    if (!visible || !animated()) return;
     const r = svg.getBoundingClientRect();
     const dx = (e.clientX - (r.left + r.width / 2)) / innerWidth;
     const dy = (e.clientY - (r.top + r.height * 0.45)) / innerHeight;
@@ -113,7 +113,12 @@
   /* ---- loop ---- */
   let visible = true;
   let frame = 0;
+  let lastDraw = 0;
   const tick = (now) => {
+    // The portrait moves slowly. Avoid rewriting the SVG at the monitor's refresh rate.
+    frame = requestAnimationFrame(tick);
+    if (now - lastDraw < 1000 / 30 - 1) return;
+    lastDraw = now;
     const t = now / 1000;
     // hair breathes like a live feed and eases toward its dataset
     bars.forEach((b) => {
@@ -143,10 +148,30 @@
       el.setAttribute("transform", `translate(${(look.x * 7 * depth).toFixed(2)} ${(look.y * 5 * depth).toFixed(2)})${tilt}`);
     });
 
-    frame = visible && !document.hidden ? requestAnimationFrame(tick) : 0;
   };
-  const start = () => { if (!frame) frame = requestAnimationFrame(tick); };
-  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) start(); }).observe(svg);
-  document.addEventListener("visibilitychange", () => { if (!document.hidden && visible) start(); });
-  start();
+
+  function updateLoop() {
+    if (animated() && visible && !document.hidden) {
+      if (!frame) frame = requestAnimationFrame(tick);
+    } else {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      // Do not leave the eyes closed if motion stops during a blink.
+      lenses.forEach((lens) => lens.pupil.removeAttribute("transform"));
+      if (!animated()) {
+        layers.forEach(({ el }) => el.removeAttribute("transform"));
+        settle();
+      }
+    }
+  }
+
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      updateLoop();
+    }).observe(svg);
+  }
+  document.addEventListener("visibilitychange", updateLoop);
+  document.addEventListener("motionchange", updateLoop);
+  updateLoop();
 })();

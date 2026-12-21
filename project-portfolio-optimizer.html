@@ -14,7 +14,11 @@
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/images/favicon-64.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600&amp;family=Inter+Tight:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"><link rel="stylesheet" href="main.css?v=2026111307"><script>document.documentElement.classList.add("has-nav-js")</script><script src="nav.js?v=2026111307" defer></script>
+  <link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="main.css?v=20261221">
+  <script src="nav.js?v=20261221" defer></script>
   <title>Python Portfolio Optimizer &amp; Risk Analysis — Luca Pedersoli</title>
   <script type="application/ld+json">
 {
@@ -101,15 +105,15 @@
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
   <header class="site-header site-shell">
-    <a class="site-mark" href="./" aria-label="Luca Pedersoli, home"><svg class="logo" viewBox="0 0 44 22" width="37" height="18" aria-hidden="true"><path d="M19.5 10 Q22 6 24.5 10"/><circle cx="11" cy="11" r="8.5"/><circle cx="33" cy="11" r="8.5"/><circle class="logo__p" cx="11" cy="11" r="2.8"/><circle class="logo__p" cx="33" cy="11" r="2.8"/></svg><span class="site-mark__name">Luca Pedersoli</span><span class="site-mark__place">Milano</span></a>
+    <a class="site-mark" href="./" aria-label="Luca Pedersoli Milano, home"><svg class="logo" viewBox="0 0 44 22" width="37" height="18" aria-hidden="true"><path d="M19.5 10 Q22 6 24.5 10"/><circle cx="11" cy="11" r="8.5"/><circle cx="33" cy="11" r="8.5"/><circle class="logo__p" cx="11" cy="11" r="2.8"/><circle class="logo__p" cx="33" cy="11" r="2.8"/></svg><span class="site-mark__name">Luca Pedersoli</span> <span class="site-mark__place">Milano</span></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle__label">Menu</span><span class="nav-toggle__icon" aria-hidden="true"><i></i><i></i></span></button><nav aria-label="Primary navigation" id="site-nav"><ul class="site-nav"><li><a href="./">About</a></li><li><a href="projects.html" aria-current="page">Projects</a></li><li><a href="cv.html">Curriculum</a></li><li><a href="teaching.html">Teaching</a></li><li><a href="contact.html">Contact</a></li></ul><div class="nav-extra"><a href="mailto:luca.pedersoli@mail.polimi.it">luca.pedersoli@mail.polimi.it</a><a href="https://www.linkedin.com/in/luca-pedersoli" target="_blank" rel="me noopener noreferrer">LinkedIn ↗</a></div></nav>
   </header>
 
-  <main id="content" class="site-shell">
+  <main id="content" tabindex="-1" class="site-shell">
     <article class="project-case">
       <a class="back-link" href="projects.html">← All projects</a>
       <header class="project-header project-header--long">
-        <div class="section-index" aria-hidden="true">05</div>
+        <div class="section-index" aria-hidden="true">06</div>
         <div class="project-header__copy">
           <p class="eyebrow">Portfolio analytics · Risk engineering · 2026</p>
           <h1>Portfolio Optimizer<br>&amp; Risk Analysis</h1>
@@ -126,10 +130,17 @@
       </dl>
 
       <figure class="project-visual">
-        <a href="assets/projects/portfolio-optimizer-analysis.png" target="_blank" rel="noopener noreferrer" aria-label="Open the portfolio analysis charts at full resolution">
-          <img src="assets/projects/portfolio-optimizer-analysis.png" width="2080" height="800" alt="Efficient frontier and walk-forward backtest comparing a maximum-Sharpe portfolio with its benchmark">
+        <a class="chart-pair" href="assets/projects/portfolio-optimizer-analysis.png" target="_blank" rel="noopener noreferrer">
+          <span class="chart-crop">
+            <img src="assets/projects/portfolio-optimizer-analysis.png" width="2080" height="800" alt="Efficient frontier showing modelled return versus volatility.">
+          </span>
+          <span class="chart-crop">
+            <img src="assets/projects/portfolio-optimizer-analysis.png" width="2080" height="800" alt="Walk-forward comparison. SPY ends above the maximum-Sharpe portfolio.">
+          </span>
         </a>
-        <figcaption>Illustrative output embedded in the project guide: an efficient frontier beside a cost-aware walk-forward comparison.</figcaption>
+        <figcaption>In this walk-forward example, the maximum-Sharpe portfolio (blue) finished below SPY (orange). The frontier shows modelled returns, while the backtest tracks what happened in the test period.
+          <a class="open-original" href="assets/projects/portfolio-optimizer-analysis.png" target="_blank" rel="noopener noreferrer">View full-size charts <span aria-hidden="true">↗</span></a>
+        </figcaption>
       </figure>
 
       <div class="project-narrative">
@@ -146,7 +157,7 @@
       </div>
 
       <section class="project-capabilities" aria-labelledby="optimizer-process-title">
-        <div class="section-heading"><div class="section-index" aria-hidden="true">E</div><div><p class="eyebrow">Analytical pipeline</p><h2 id="optimizer-process-title">Four stages from prices to evidence</h2></div></div>
+        <div class="section-heading"><div class="section-index" aria-hidden="true">F</div><div><p class="eyebrow">Analytical pipeline</p><h2 id="optimizer-process-title">Four stages from prices to evidence</h2></div></div>
         <ol class="capability-list">
           <li><span>01</span><div><h3>Acquire</h3><p>Use Yahoo Finance, Twelve Data, Alpha Vantage or a custom REST/CSV source behind the same provider interface and incremental cache.</p></div></li>
           <li><span>02</span><div><h3>Diagnose</h3><p>Calculate CAGR, volatility, Sharpe, Sortino, Calmar, beta, VaR, CVaR and maximum drawdown on aligned return histories.</p></div></li>
@@ -168,8 +179,11 @@
         <div class="text-links"><a href="https://github.com/kessal001/portfolio-optimizer-risk-analysis#readme" target="_blank" rel="noopener noreferrer">Documentation</a><a href="https://github.com/kessal001/portfolio-optimizer-risk-analysis/blob/main/Portfolio_Optimizer_Guida_Completa.docx" target="_blank" rel="noopener noreferrer">Complete guide</a></div>
       </footer>
     </article>
-    <nav class="project-pagination" aria-label="Project navigation"><a href="project-bending-spoons-equity-research.html">← Bending Spoons</a><a href="project-frog-and-toad.html">Next: Frog and Toad →</a></nav>
+    <nav class="project-pagination" aria-label="Project navigation">
+        <a href="project-bending-spoons-equity-research.html">← Bending Spoons</a>
+        <a href="project-frog-and-toad.html">Next · Frog and Toad, in Italian →</a>
+      </nav>
   </main>
-  <footer class="site-footer site-shell"><p>© Luca Pedersoli, 2026</p><p><a href="contact.html">Discuss a project</a></p></footer>
+  <footer class="site-footer site-shell"><p>© Luca Pedersoli, 2026</p><p><a href="contact.html">Discuss Portfolio Optimizer</a></p></footer>
 </body>
 </html>

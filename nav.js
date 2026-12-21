@@ -9,13 +9,17 @@
     return;
   }
 
+  root.classList.add("has-nav-js");
+  const background = document.querySelectorAll("main, .site-footer, .skip-link");
   const links = () => Array.from(nav.querySelectorAll("a"));
 
   const setOpen = (open, { focusButton = true } = {}) => {
     root.classList.toggle("nav-open", open);
+    background.forEach((element) => { element.inert = open; });
     button.setAttribute("aria-expanded", String(open));
     button.querySelector(".nav-toggle__label").textContent = open ? "Close" : "Menu";
     if (open) {
+      nav.scrollTop = 0;
       const first = links()[0];
       if (first) first.focus({ preventScroll: true });
     } else if (focusButton) {
@@ -25,8 +29,12 @@
 
   button.addEventListener("click", () => setOpen(!root.classList.contains("nav-open")));
 
+  window.addEventListener("pageshow", () => {
+    if (root.classList.contains("nav-open")) setOpen(false);
+  });
+
   nav.addEventListener("click", (e) => {
-    if (e.target.closest("a")) setOpen(false, { focusButton: false });
+    if (e.target.closest("a") && root.classList.contains("nav-open")) setOpen(false);
   });
 
   document.addEventListener("keydown", (e) => {
@@ -49,7 +57,13 @@
   });
 
   // Close if the viewport grows past the mobile breakpoint.
-  matchMedia("(min-width: 821px)").addEventListener("change", (e) => {
-    if (e.matches) setOpen(false, { focusButton: false });
+  matchMedia("(max-width: 51.25em)").addEventListener("change", (e) => {
+    if (!e.matches) {
+      const wasOnButton = document.activeElement === button;
+      setOpen(false, { focusButton: false });
+      if (wasOnButton) links()[0]?.focus({ preventScroll: true });
+    } else if (nav.contains(document.activeElement)) {
+      button.focus({ preventScroll: true });
+    }
   });
 })();

@@ -28,9 +28,10 @@ def refresh():
         canonical = re.search(r'<link rel="canonical" href="([^"]+)"', source)[1]
         image = re.search(r'<meta property="og:image" content="([^"]+)"', source)[1]
         label = title.split(" — ")[0]
+        language = re.search(r'<main\b[^>]*\blang="([^"]+)"', source) or re.search(r'<html\b[^>]*\blang="([^"]+)"', source)
         nodes = []
         page_type = {"index.html": "ProfilePage", "contact.html": "ContactPage", "projects.html": "CollectionPage", "teaching.html": "CollectionPage"}.get(path.name, "WebPage")
-        page = {"@type": page_type, "@id": canonical + "#webpage", "url": canonical, "name": title, "description": description, "inLanguage": "en", "isPartOf": {"@id": BASE + "#website"}, "about": {"@id": BASE + "#person"}}
+        page = {"@type": page_type, "@id": canonical + "#webpage", "url": canonical, "name": title, "description": description, "inLanguage": language[1], "isPartOf": {"@id": BASE + "#website"}, "about": {"@id": BASE + "#person"}}
         if path.name == "index.html":
             page["mainEntity"] = {"@id": BASE + "#person"}
             nodes.append({"@type": "WebSite", "@id": BASE + "#website", "url": BASE, "name": "Luca Pedersoli", "inLanguage": "en", "publisher": {"@id": BASE + "#person"}})

@@ -14,7 +14,11 @@
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/images/favicon-64.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600&amp;family=Inter+Tight:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"><link rel="stylesheet" href="main.css?v=2026111307"><script>document.documentElement.classList.add("has-nav-js")</script><script src="nav.js?v=2026111307" defer></script>
+  <link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="main.css?v=20261221">
+  <script src="nav.js?v=20261221" defer></script>
   <title>Bending Spoons Equity Research — Luca Pedersoli</title>
   <script type="application/ld+json">
 {
@@ -104,15 +108,15 @@
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
   <header class="site-header site-shell">
-    <a class="site-mark" href="./" aria-label="Luca Pedersoli, home"><svg class="logo" viewBox="0 0 44 22" width="37" height="18" aria-hidden="true"><path d="M19.5 10 Q22 6 24.5 10"/><circle cx="11" cy="11" r="8.5"/><circle cx="33" cy="11" r="8.5"/><circle class="logo__p" cx="11" cy="11" r="2.8"/><circle class="logo__p" cx="33" cy="11" r="2.8"/></svg><span class="site-mark__name">Luca Pedersoli</span><span class="site-mark__place">Milano</span></a>
+    <a class="site-mark" href="./" aria-label="Luca Pedersoli Milano, home"><svg class="logo" viewBox="0 0 44 22" width="37" height="18" aria-hidden="true"><path d="M19.5 10 Q22 6 24.5 10"/><circle cx="11" cy="11" r="8.5"/><circle cx="33" cy="11" r="8.5"/><circle class="logo__p" cx="11" cy="11" r="2.8"/><circle class="logo__p" cx="33" cy="11" r="2.8"/></svg><span class="site-mark__name">Luca Pedersoli</span> <span class="site-mark__place">Milano</span></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle__label">Menu</span><span class="nav-toggle__icon" aria-hidden="true"><i></i><i></i></span></button><nav aria-label="Primary navigation" id="site-nav"><ul class="site-nav"><li><a href="./">About</a></li><li><a href="projects.html" aria-current="page">Projects</a></li><li><a href="cv.html">Curriculum</a></li><li><a href="teaching.html">Teaching</a></li><li><a href="contact.html">Contact</a></li></ul><div class="nav-extra"><a href="mailto:luca.pedersoli@mail.polimi.it">luca.pedersoli@mail.polimi.it</a><a href="https://www.linkedin.com/in/luca-pedersoli" target="_blank" rel="me noopener noreferrer">LinkedIn ↗</a></div></nav>
   </header>
 
-  <main id="content" class="site-shell">
+  <main id="content" tabindex="-1" class="site-shell">
     <article class="project-case">
       <a class="back-link" href="projects.html">← All projects</a>
       <header class="project-header project-header--long">
-        <div class="section-index" aria-hidden="true">04</div>
+        <div class="section-index" aria-hidden="true">05</div>
         <div class="project-header__copy">
           <p class="eyebrow">Equity research · Valuation · 2026</p>
           <h1>Bending Spoons<br>Equity Research</h1>
@@ -129,10 +133,11 @@
       </dl>
 
       <figure class="project-visual project-visual--document">
-        <a href="assets/projects/bending-spoons-one-page-thesis.png" target="_blank" rel="noopener noreferrer" aria-label="Open the Bending Spoons one-page thesis at full resolution">
+        <a class="figure-link" href="assets/projects/bending-spoons-one-page-thesis.png" target="_blank" rel="noopener noreferrer" aria-label="Open the Bending Spoons one-page thesis at full resolution">
           <img src="assets/projects/bending-spoons-one-page-thesis.png" width="918" height="1188" alt="Bending Spoons one-page thesis with valuation scenarios and investment conclusion">
         </a>
-        <figcaption>The one-page thesis condenses the valuation range, variant view and portfolio action into a dated research snapshot.</figcaption>
+        <figcaption>This research snapshot compares the valuation scenarios and records my conclusion as of 28 August 2026.
+          <a class="open-original" href="https://github.com/kessal001/bending-spoons-equity-research/blob/main/Bending_Spoons_One_Page_Thesis_2026-08-28.pdf" target="_blank" rel="noopener noreferrer">Read the one-page thesis (PDF) <span aria-hidden="true">↗</span></a></figcaption>
       </figure>
 
       <div class="project-narrative">
@@ -149,7 +154,7 @@
       </div>
 
       <section class="project-capabilities" aria-labelledby="research-process-title">
-        <div class="section-heading"><div class="section-index" aria-hidden="true">D</div><div><p class="eyebrow">Research process</p><h2 id="research-process-title">From primary sources to an actionable thesis</h2></div></div>
+        <div class="section-heading"><div class="section-index" aria-hidden="true">E</div><div><p class="eyebrow">Research process</p><h2 id="research-process-title">From primary sources to an actionable thesis</h2></div></div>
         <ol class="capability-list">
           <li><span>01</span><div><h3>Source</h3><p>Anchor historicals and operating evidence to SEC filings, interim statements, company guidance and dated market data.</p></div></li>
           <li><span>02</span><div><h3>Model</h3><p>Connect revenue, margins, reinvestment, capital structure and cash flows in a five-year forecast with explicit checks.</p></div></li>
@@ -168,8 +173,11 @@
         <div class="text-links"><a href="https://github.com/kessal001/bending-spoons-equity-research/blob/main/Bending_Spoons_Initiating_Coverage_2026-08-28.pdf" target="_blank" rel="noopener noreferrer">Full report</a><a href="https://github.com/kessal001/bending-spoons-equity-research/blob/main/Bending_Spoons_One_Page_Thesis_2026-08-28.pdf" target="_blank" rel="noopener noreferrer">One-page thesis</a></div>
       </footer>
     </article>
-    <nav class="project-pagination" aria-label="Project navigation"><a href="project-myshelfie.html">← MyShelfie</a><a href="project-portfolio-optimizer.html">Next: Portfolio Optimizer →</a></nav>
+    <nav class="project-pagination" aria-label="Project navigation">
+        <a href="project-myshelfie.html">← MyShelfie</a>
+        <a href="project-portfolio-optimizer.html">Next · Portfolio Optimizer →</a>
+      </nav>
   </main>
-  <footer class="site-footer site-shell"><p>© Luca Pedersoli, 2026</p><p><a href="contact.html">Discuss a project</a></p></footer>
+  <footer class="site-footer site-shell"><p>© Luca Pedersoli, 2026</p><p><a href="contact.html">Discuss Bending Spoons</a></p></footer>
 </body>
 </html>

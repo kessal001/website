@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="510" viewBox="0 0 800 510" role="img" aria-labelledby="title description">
+  <title id="title">Sales against target · fictional example</title>
+  <desc id="description">Each store has a €50,000 target. A sold €62,000, B €40,000 and C €54,000. Overall sales of €156,000 are 4% above target.</desc>
+  <rect width="800" height="510" fill="#fff"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#111">
+    <g font-family="Consolas, monospace" font-size="21" letter-spacing="1.2">
+      <text x="42" y="52">SALES VS TARGET</text>
+      <rect x="534" y="23" width="226" height="43" rx="22" fill="#c8ff4d" stroke="#111" stroke-width="2.5"/>
+      <text x="647" y="52" text-anchor="middle" font-size="19">FICTIONAL DATA</text>
+    </g>
+    <text x="39" y="139" font-weight="700" font-size="72" letter-spacing="-3">€156,000</text>
+    <text x="375" y="136" fill="#2240ff" font-size="31" font-weight="700">+4% overall</text>
+    <path d="M42 166H758" stroke="#111" stroke-width="3"/>
+    <g font-size="22" fill="#474c54">
+      <text x="553" y="207" text-anchor="middle">€50k target</text>
+      <text x="42" y="484">Monthly sales per store</text>
+    </g>
+    <g fill="#f3f1eb">
+      <rect x="153" y="233" width="520" height="42" rx="4"/>
+      <rect x="153" y="309" width="520" height="42" rx="4"/>
+      <rect x="153" y="385" width="520" height="42" rx="4"/>
+    </g>
+    <g stroke="#111" stroke-width="2.5">
+      <rect x="153" y="233" width="496" height="42" rx="4" fill="#2240ff"/>
+      <rect x="153" y="309" width="320" height="42" rx="4" fill="#ff5a36"/>
+      <rect x="153" y="385" width="432" height="42" rx="4" fill="#2240ff"/>
+      <path d="M153 221V439" stroke-width="3"/>
+      <path d="M553 218V440" stroke-dasharray="7 5" stroke-width="4"/>
+    </g>
+    <g font-size="25" font-weight="600">
+      <text x="42" y="263">Store A</text>
+      <text x="42" y="339">Store B</text>
+      <text x="42" y="415">Store C</text>
+      <g text-anchor="end">
+        <text x="758" y="263">€62k</text>
+        <text x="758" y="339">€40k</text>
+        <text x="758" y="415">€54k</text>
+      </g>
+    </g>
+    <text x="758" y="484" font-size="22" text-anchor="end" font-weight="600">B is €10k short</text>
+  </g>
+</svg>

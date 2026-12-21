@@ -3,25 +3,13 @@
   <url>
     <loc>https://kessal001.github.io/website/</loc>
     <image:image>
-      <image:loc>https://kessal001.github.io/website/assets/images/portrait-800.webp</image:loc>
+      <image:loc>https://kessal001.github.io/website/assets/projects/the-first-report.svg</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://kessal001.github.io/website/assets/projects/parquet-info-overview.svg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://kessal001.github.io/website/assets/projects/epidemic-lab.png</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://kessal001.github.io/website/assets/projects/myshelfie-game-flow.png</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://kessal001.github.io/website/assets/projects/bending-spoons-one-page-thesis.png</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://kessal001.github.io/website/assets/projects/portfolio-optimizer-analysis.png</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://kessal001.github.io/website/assets/projects/frog-and-toad-social-card.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -67,25 +55,13 @@
     </image:image>
   </url>
   <url>
+    <loc>https://kessal001.github.io/website/project-the-first.html</loc>
+    <image:image>
+      <image:loc>https://kessal001.github.io/website/assets/projects/the-first-report.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://kessal001.github.io/website/projects.html</loc>
-    <image:image>
-      <image:loc>https://kessal001.github.io/website/assets/projects/parquet-info-overview.svg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://kessal001.github.io/website/assets/projects/epidemic-lab.png</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://kessal001.github.io/website/assets/projects/myshelfie-game-flow.png</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://kessal001.github.io/website/assets/projects/bending-spoons-one-page-thesis.png</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://kessal001.github.io/website/assets/projects/portfolio-optimizer-analysis.png</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://kessal001.github.io/website/assets/projects/frog-and-toad-social-card.jpg</image:loc>
-    </image:image>
   </url>
   <url>
     <loc>https://kessal001.github.io/website/teaching.html</loc>
