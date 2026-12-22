@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Tre esempi di Luca Pedersoli su come riconciliare AS400 e Power BI, definire lo scontrino medio e gestire un doppio caricamento di dati.">
+  <meta name="description" content="Tre esempi di Luca Pedersoli su come riconciliare AS/400 e Power BI, definire lo scontrino medio e gestire un doppio caricamento di dati.">
   <meta name="theme-color" content="#f6f4ef">
-  <meta property="og:title" content="Dietro i numeri · Appunti sui dati — Luca Pedersoli"><meta property="og:description" content="Tre esempi di Luca Pedersoli su come riconciliare AS400 e Power BI, definire lo scontrino medio e gestire un doppio caricamento di dati."><meta property="og:type" content="website"><meta property="og:url" content="https://kessal001.github.io/website/it-notes.html"><meta property="og:image" content="https://kessal001.github.io/website/assets/social/it-notes.png">
+  <meta property="og:title" content="Dietro i numeri · Appunti sui dati — Luca Pedersoli"><meta property="og:description" content="Tre esempi di Luca Pedersoli su come riconciliare AS/400 e Power BI, definire lo scontrino medio e gestire un doppio caricamento di dati."><meta property="og:type" content="website"><meta property="og:url" content="https://kessal001.github.io/website/it-notes.html"><meta property="og:image" content="https://kessal001.github.io/website/assets/social/it-notes.png">
   <link rel="canonical" href="https://kessal001.github.io/website/it-notes.html"><link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/images/favicon-64.png" type="image/png"><link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png"><link rel="manifest" href="site.webmanifest"><link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
   <script src="theme.js?v=20261221-3"></script>
-  <link rel="stylesheet" href="main.css?v=20261221-3">
+  <link rel="stylesheet" href="main.css?v=20261222-1">
   <script src="nav.js?v=20261221-3" defer></script>
   <title>Dietro i numeri · Appunti sui dati — Luca Pedersoli</title>
   <link rel="stylesheet" href="lab.css?v=20261221-3">
@@ -29,7 +29,7 @@
 <meta property="og:image:alt" content="Dietro i numeri · Appunti sui dati — Luca Pedersoli">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Dietro i numeri · Appunti sui dati — Luca Pedersoli">
-<meta name="twitter:description" content="Tre esempi di Luca Pedersoli su come riconciliare AS400 e Power BI, definire lo scontrino medio e gestire un doppio caricamento di dati.">
+<meta name="twitter:description" content="Tre esempi di Luca Pedersoli su come riconciliare AS/400 e Power BI, definire lo scontrino medio e gestire un doppio caricamento di dati.">
 <meta name="twitter:image" content="https://kessal001.github.io/website/assets/social/it-notes.png">
 <meta name="twitter:image:alt" content="Dietro i numeri · Appunti sui dati — Luca Pedersoli">
 <link rel="sitemap" type="application/xml" href="sitemap.xml">
@@ -60,7 +60,7 @@
       "@id": "https://kessal001.github.io/website/it-notes.html#webpage",
       "url": "https://kessal001.github.io/website/it-notes.html",
       "name": "Dietro i numeri · Appunti sui dati — Luca Pedersoli",
-      "description": "Tre esempi di Luca Pedersoli su come riconciliare AS400 e Power BI, definire lo scontrino medio e gestire un doppio caricamento di dati.",
+      "description": "Tre esempi di Luca Pedersoli su come riconciliare AS/400 e Power BI, definire lo scontrino medio e gestire un doppio caricamento di dati.",
       "inLanguage": "it",
       "isPartOf": {
         "@id": "https://kessal001.github.io/website/#website"
@@ -93,7 +93,7 @@
         <li><a href="it-teaching.html">Didattica</a></li>
         <li><a href="it-contact.html">Contatti</a></li>
       </ul>
-      <div class="nav-extra"><a href="mailto:luca.pedersoli@mail.polimi.it">luca.pedersoli@mail.polimi.it</a><a href="https://www.linkedin.com/in/luca-pedersoli" target="_blank" rel="me noopener noreferrer">LinkedIn ↗</a></div>
+      <div class="nav-extra"><a href="mailto:luca.pedersoli2001@gmail.com">luca.pedersoli2001@gmail.com</a><a href="https://www.linkedin.com/in/luca-pedersoli" target="_blank" rel="me noopener noreferrer">LinkedIn ↗</a></div>
     </nav>
     <div class="site-tools">
       <a class="language-switch" href="notes.html" lang="en" hreflang="en" aria-label="EN · English version" title="English version" data-paired>EN</a>
@@ -111,16 +111,16 @@
       <p class="eyebrow">Appunti · Dati e processi</p>
       <h1>Dietro i <em>numeri</em></h1>
       <p>Tre controlli pratici per un report di vendita. Le situazioni e i dati di questi esempi sono fittizi.</p>
-      <nav class="lab-jump" aria-label="Appunti"><a href="#reconciliation"><span>01</span> AS400 → Power BI</a><a href="#kpi"><span>02</span> Definizione dei KPI</a><a href="#automation"><span>03</span> Automazione</a></nav>
+      <nav class="lab-jump" aria-label="Appunti"><a href="#reconciliation"><span>01</span> AS/400 → Power BI</a><a href="#kpi"><span>02</span> Definizione dei KPI</a><a href="#automation"><span>03</span> Automazione</a></nav>
     </header>
     <article class="note" id="reconciliation" aria-labelledby="reconciliation-heading">
       <header>
-        <p class="eyebrow">01 · AS400 → Power BI</p>
+        <p class="eyebrow">01 · AS/400 → Power BI</p>
         <h2 id="reconciliation-heading">Da dove arrivano le vendite in più?</h2>
       </header>
       <div class="note-body">
-        <p>Un negozio chiude la giornata con 1.240 euro sull’AS400. Power BI ne mostra 1.320. Prima di toccare la misura, seguirei lo stesso negozio e la stessa data di chiusura lungo il percorso che va dall’estrazione SQL al modello.</p>
-        <p class="worked">AS400 · 12 righe · €1.240<br>SQL prima della join · 12 righe · €1.240<br>SQL dopo la join · 13 righe · €1.320</p>
+        <p>Un negozio chiude la giornata con 1.240 euro sull’AS/400. Power BI ne mostra 1.320. Prima di toccare la misura, seguirei lo stesso negozio e la stessa data di chiusura lungo il percorso che va dall’estrazione SQL al modello.</p>
+        <p class="worked">AS/400 · 12 righe · €1.240<br>SQL prima della join · 12 righe · €1.240<br>SQL dopo la join · 13 righe · €1.320</p>
         <p>La prima differenza compare quando si abbinano i prodotti alle categorie. Una riga di scontrino da 80 euro trova due versioni dello stesso prodotto. Il report somma correttamente le 13 righe. Quella di troppo è già in SQL.</p>
         <p><strong>Controlla quale abbinamento era valido al momento della vendita.</strong> Se le categorie hanno date di validità, usa quella attiva alla data dello scontrino. Poi verifica che ogni riga originale abbia una sola corrispondenza. Eliminando i duplicati in base all’importo rischieresti di perdere una seconda vendita reale.</p>
         <a href="it-project-the-first.html">Vai al progetto di business intelligence <span aria-hidden="true">→</span></a>

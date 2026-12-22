@@ -1143,7 +1143,7 @@ section[tabindex="-1"]:focus {
   font-weight: 600;
 }
 
-.compact-list span {
+.compact-list li > span {
   display: block;
   color: var(--ink-soft);
   font-size: 0.92rem;
@@ -1164,9 +1164,41 @@ section[tabindex="-1"]:focus {
 }
 
 .cv-main .record {
-  grid-template-columns: 10.4rem minmax(0, 1fr);
-  gap: 1rem;
+  display: block;
   padding-block: 1.5rem;
+}
+
+.cv-main .record__date { margin: 0 0 .6rem; }
+
+@container content (min-width: 61rem) {
+  .cv-main .record__date {
+    float: right;
+    margin: .25rem 0 .5rem 1rem;
+  }
+  .cv-main .record__role { clear: both; }
+}
+
+.record__context,
+.record__scale,
+.record__link {
+  max-width: var(--measure);
+  font-size: 1rem;
+}
+
+.record__context { color: var(--ink-soft); }
+.record__link { font-weight: 550; }
+
+.record h4 {
+  margin: 1.25rem 0 0;
+  color: var(--accent);
+  font: 650 1.1rem/1.35 var(--display);
+}
+
+.record__scale {
+  margin-top: 1.25rem;
+  padding: .85rem 1.15rem;
+  border-left: .2rem solid var(--accent);
+  background: var(--paper-deep);
 }
 
 .cv-main .record ul {
@@ -1180,6 +1212,9 @@ section[tabindex="-1"]:focus {
 .cv-main .record li {
   text-wrap: pretty;
 }
+
+.cv-main .record strong { color: var(--ink); }
+.cv-main .record li::marker { color: var(--accent); }
 
 .cv-main .record li + li {
   margin-top: 0.55rem;
@@ -2207,7 +2242,16 @@ main p a:not(.button):hover,
 
   .cv-main .record :is(p, ul) {
     margin-block: 0.3rem;
+    font-size: 10pt;
   }
+
+  .cv-main .record h4 {
+    margin: .65rem 0 .2rem;
+    font-size: 10.5pt;
+  }
+
+  .record__link, .cv-sidebar [aria-labelledby="projects-title"] { display: none; }
+  .cv-main .record .record__scale { padding: .3rem .6rem; }
 
   .cv-main .record li + li {
     margin-top: 0.25rem;

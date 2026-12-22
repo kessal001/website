@@ -14,12 +14,12 @@ SIZE = {"width": 1200, "height": 630}
 # Short headlines are intentional. The HTML metadata supplies the fuller title.
 # Each tuple gives the first line, italic line and subject in English and Italian.
 COPY = {
-    "index": (("Turning data", "into decisions.", "Business intelligence · Milan"),
-              ("Dai dati", "alle decisioni.", "Business intelligence · Milano")),
+    "index": (("Turning data", "into decisions.", "Operations & analytics · Milan"),
+              ("Dai dati", "alle decisioni.", "Processi e dati · Milano")),
     "projects": (("Selected", "projects", "Data · Software · Research"),
                  ("Progetti", "scelti", "Dati · Software · Ricerca")),
-    "cv": (("Experience", "& education", "Curriculum vitae"),
-           ("Esperienza", "e formazione", "Curriculum vitae")),
+    "cv": (("Experience", "& education", "CV · Operations & analytics"),
+           ("Esperienza", "e formazione", "CV · Pianificazione e dati")),
     "lab": (("Interactive", "Lab", "Four live experiments"),
             ("Laboratorio", "interattivo", "Quattro esperimenti")),
     "notes": (("Behind the", "numbers", "Field notes · Data & operations"),
@@ -28,8 +28,8 @@ COPY = {
                  ("Materiali di", "matematica", "Didattica · Appunti ed esercizi")),
     "contact": (("Let’s start a", "conversation.", "Contact · Milan, Italy"),
                 ("Restiamo in", "contatto.", "Contatti · Milano, Italia")),
-    "project-the-first": (("From AS400", "to Power BI", "01 · The First · Business intelligence"),
-                          ("Da AS400", "a Power BI", "01 · The First · Business intelligence")),
+    "project-the-first": (("Store planning", "with Power BI", "01 · The First · Gruppo Galli"),
+                          ("Il retail", "in Power BI", "01 · The First · Gruppo Galli")),
     "project-parquet-info": (("Parquet", "inspector", "02 · Data tooling · Python"),
                              ("Esplorare", "file Parquet", "02 · Strumenti per i dati · Python")),
     "project-epidemic-lab": (("Epidemic", "Lab", "03 · Mathematical modelling"),

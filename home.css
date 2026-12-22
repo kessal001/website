@@ -649,6 +649,8 @@ html.motion-enabled .av.is-refreshing .av__hair rect {
   font-size: 0.8rem;
 }
 
+.tl__date time { white-space: nowrap; }
+
 .tl h3 {
   margin-bottom: 0.35rem;
   font-size: clamp(1.5rem, 2.6vw, 2.1rem);
